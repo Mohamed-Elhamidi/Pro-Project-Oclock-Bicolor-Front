@@ -4,29 +4,37 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <nav>
-          <li><img src="#" alt="#" /></li>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">Highscore</a></li>
-          <li><a href="#">Games</a></li>
-          <li><a href="#">AUTH</a></li>
-          <li><a href="#">Profile</a></li>
+        <nav className='navbar d-flex'>
+          <div><li><img src="#" alt="Bicolor" /></li></div>
+          <div className='navLink1 d-flex'>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Highscore</a></li>
+            <li><a href="#">Games</a></li>
+          </div>
+          <div className='navLink2 d-flex'>
+            <li><a href="#">AUTH</a></li>
+            <li><a href="#">Profile</a></li>
+          </div>
         </nav>
       </header>
-      <body>
-        <div>
-          <div>game1</div>
-          <div>game2</div>
-          <div>game3</div>
+      <main>
+        <div className='main d-flex'>
+          <div className='gameList d-flex'>
+            <div className='game'>game1</div>
+            <div className='game'>game2</div>
+            <div className='game'>game3</div>
+          </div>
+          <div className='rank'>ranking</div>
         </div>
-        <div>ranking</div>
-      </body>
-      <footer>
+      </main>
+      <footer className='d-flex'>
         <li><a href="#">about</a></li>
-        <li><a href="#">twiter</a></li>
-        <li><a href="#">facebook</a></li>
-        <li><a href="#">discord</a></li>
-        <li><a href="#">instagram</a></li>
+        <div className='sociaux d-flex'>
+          <li><a href="#">twiter</a></li>
+          <li><a href="#">facebook</a></li>
+          <li><a href="#">discord</a></li>
+          <li><a href="#">instagram</a></li>
+        </div>
       </footer>
     </div>
   );
