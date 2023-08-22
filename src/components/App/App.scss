@@ -1,42 +1,23 @@
 @use '../../styles/variables' as v;
 
 .App {
-	.navbar{
-		background-color: aqua;
-		padding:20px;
-		padding-top: 10px;
-		list-style-type: none;
-	}
 
-	nav {
-		justify-content: space-between;
-	}
-
-	.navLink1{
-		justify-content: space-between;
-		width: 70vh;
-	}
-
-	.navLink2{
-		justify-content: space-between;
-		width: 20vh;
-	}
-
-	main{
+	main, .highscore, .game-page{
 		background-color: cadetblue; 
 		height: 85vh;
+		width: 100vw;
 	}
 
-	.main{
+	.game-contain{
 		justify-content: center;
 		height:80vh;
 	}
 
-	.gameList{
+	.gameList, .game-play{
 		flex-direction: column;
 		justify-content: space-around;
 		margin-top: 120px;
-		width: 95vh;
+		width: 95vw;
 		padding: 40px 55px 5px;
 		background-color: chartreuse;
 	}
@@ -47,27 +28,62 @@
 		margin-bottom: 15px;
 	}
 
-	.rank{
+	.rank, .game-rule{
 		background-color: coral;
 		margin-top: 120px;
 		margin-left: 35px;
-		width: 35vh;
-	}
-
-	footer{
-		justify-content: space-between;
-		list-style-type: none;
-		padding: 15px;
-	}
-
-	.sociaux{
-		width: 40vh;
-		justify-content: space-between;
+		width: 35vw;
 	}
 
 	.d-flex{
 		display: flex;
 	}
+
+//Header
+
+// Footer	
+	
 	}
+
+	//Highscore Page
+	.highscore {
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.button-1{
+		width: 250px;
+		height: 30px;
+		border: 1.5px solid black;
+		border-radius: 10px;
+		box-shadow: 18px 14px 29px -3px rgba(0,0,0,0.66);
+	}
+
+	.button-2{
+		width: 100px;
+		height: 27px;
+		border: 1.5px solid black;
+		border-radius: 10px;
+		box-shadow: 18px 14px 29px -3px rgba(0,0,0,0.66);
+	}
+
+
+	.table-style{
+		padding: 20px;
+		box-shadow: 18px 14px 29px -7px rgba(0,0,0,0.64);
+	}
+
+	//Games page
+	.round-timer{
+		justify-content: space-between;
+	}
+
+	//Auth page
+	.form-signin {
+    width: 100%;
+    max-width: 420px;
+    padding: 15px;
+    margin: auto;
+}
 
 	
