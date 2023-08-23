@@ -14,19 +14,9 @@ export default function Header() {
           <ul className="navbar-nav mr-auto order-1">
             <li className="nav-item dropdown"><a className="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Games</a>
               <div className="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                <div className="navbar-collapse navbar-top-collapse">
-                  <ul id="menu-top-menu" className="nav navbar-nav">
-                    <li id="menu-item-601" className="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-601">
-                      <Link to={"/games"} >Game 1</Link>
-                    </li>
-                    <li id="menu-item-601" className="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-601">
-                      <Link to={"/games"} >Game 2</Link>
-                    </li>
-                    <li id="menu-item-601" className="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-601">
-                      <Link to={"/games"} >Game 3</Link>
-                    </li>
-                  </ul>
-                </div>
+                <Link to={"/game1"} className="dropdown-item" >Game 1</Link>
+                <Link to={"/game2"} className="dropdown-item" >Game 2</Link>
+                <Link to={"/game3"} className="dropdown-item" >Game 3</Link>
               </div>
             </li>
             <li className="nav-item"><Link to={"/"} className="nav-link">Home</Link></li>
@@ -42,7 +32,7 @@ export default function Header() {
           </ul>
         </div>
       </div>
-    </nav>
+    </nav >
 
 
 

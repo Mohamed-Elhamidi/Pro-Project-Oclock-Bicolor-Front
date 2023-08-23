@@ -1,4 +1,6 @@
-export default function Games() {
+import React from 'react'
+
+export default function Game2() {
   return (
     <div className="game-page">
       <h1>Game ID</h1>
@@ -22,3 +24,4 @@ export default function Games() {
     </div>
   )
 }
+
