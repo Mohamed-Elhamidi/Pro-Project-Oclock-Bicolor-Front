@@ -13,3 +13,6 @@ install   -  `npm i --save @fortawesome/fontawesome-svg-core` pour les icone
           - `npm i --save @fortawesome/react-fontawesome@latest` ajouter pour react component
 
 install  -`npm install react-bootstrap-icons --save`
+
+
+
