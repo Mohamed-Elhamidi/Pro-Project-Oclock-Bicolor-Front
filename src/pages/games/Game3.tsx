@@ -51,7 +51,7 @@ export default function Game3() {
 
 
       {hexas.map(function (data) {
-        return (<button type='button' style={{ backgroundColor: `${data}` }} key={data} onClick={() => submit(data)}> <div className='question' style={{ backgroundColor: `${data}` }}> Alors???? </div></button>)
+        return (<button type='button' style={{ backgroundColor: `${data}` }} key={data} onClick={() => submit(data)}> <div className='question' > Alors???? </div></button>)
       })}
 
 

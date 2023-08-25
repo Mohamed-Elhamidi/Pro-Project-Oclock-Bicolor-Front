@@ -7,12 +7,23 @@ Etape 1 : Installation React dans le projet
 
 
 
-install   -  `npm i --save @fortawesome/fontawesome-svg-core` pour les icone  
-          - `npm i --save @fortawesome/free-solid-svg-icons`
-            `npm i --save @fortawesome/free-regular-svg-icons` pour les package icone
+install    
+          
+            
           - `npm i --save @fortawesome/react-fontawesome@latest` ajouter pour react component
 
 install  -`npm install react-bootstrap-icons --save`
 
+
+
+
+fetch(`${import.meta.env.VITE_API_URL}/api/game1`, {
+    mode: 'no-cors',
+
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json'
+    },
+  })
 
 

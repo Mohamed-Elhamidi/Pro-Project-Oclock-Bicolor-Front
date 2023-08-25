@@ -66,9 +66,14 @@ export default function Game1() {
 
   return (
     <div className="game1">
-      {round === 0 && <button className="startgame1" onClick={start}> Start </button>}
-
       <div className="roundID">
+        {round === 0 && <button className="startgame1" onClick={start}> Start </button>}
+
+        <div className="currentScore">
+          score round : {score} </div>
+
+        <div>round:{round}</div>
+
         <div className="question" style={{ backgroundColor: `${hexa}` }} >couleur random here</div>
 
         <div className="reponse">
@@ -79,16 +84,9 @@ export default function Game1() {
               </button>
             )
           })}
-
         </div>
-
-        <div className="currentScore">
-          score round : {score}
-
-        </div>
-        <div>round:{round}</div>
-
       </div>
+      <div>ranking Game 1</div>
     </div>
   )
 }

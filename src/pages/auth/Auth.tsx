@@ -4,16 +4,58 @@ import { useState } from "react";
 
 export default function Auth() {
   const [email, setEmail] = useState<string>("");
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  const onClickSubmit = (e: any) => {
+  const onClickSubmit = async (e: any) => {
+    setErrorMessage('')
     e.preventDefault()
-    console.log(email, password)
-  };
 
+    const form = { email, password }
+
+    // faire un call API afin de récupérer le token
+    // do / what for/ why
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/login_check`, {// url API
+      method: 'POST',// method HTTP
+      headers: { // headers
+        'Content-Type': 'application/json'// type de contenu,
+      },
+      body: JSON.stringify(form)// le corps de la data que j'envoie au serveur (email / password)
+    })
+
+    const { token } = await response.json();
+
+    // je vérifie que j'ai bien un token dans la réponse
+    if (token) {// j'ai bien un token donc je peux récupérer le token pour le mémoriser dans l'application
+      console.log(token)
+
+      // on a besoin de ce token pour savoir qu'on est authentifié dans l'application(BICOLOR FRONT)
+      // on a besoin de ce token pour pouvoir accéder à des routes API (BICOLOR BACK) protégé
+      // => envoyer le token lorsqu'on fait des appels API pour que le serveur sache qui fait le call API
+      // => ai-je un token valid, et potentiellement vérifier les rôles de l'utilisateur(correspondant a ce token) correspondent aux droits des routes
+
+      // mémoriser dans l'application le token pour rediriger vers la page accueil
+      // setUser()
+
+      // rediriger vers la page accueil pour pouvoir commencer à jouer par exemple
+      // redirectHome()
+
+      // je dois ajouter ce token dans le state de mon utilisateur
+      // on pourrait mémoriser l'email ainsi que le token (email, token)
+      // ah merde on n'a pas de store
+      // instlaler redux
+      // creer un store user
+      // creer un setter de mon user (email, token)
+    } else { // je n'ai pas de token donc j'affiche une erreur
+      // je fais apparaitre une notification ou n'importe quoi pour dire à l'utilisateur que l'identification a fail
+      setErrorMessage('CANNOT LOGIN')
+    }
+  }
+
+  //-----------//
 
   return (
     <div className="auth-container d-flex justify-content-center">
-
       <form className="form-signin">
         <h1 className="h3 mb-3 font-weight-normal">Please sign in</h1>
         <label htmlFor="inputEmail" className="sr-only">Email address</label>
@@ -25,6 +67,7 @@ export default function Auth() {
         <div>
           <button className="btn btn-lg btn-primary btn-block" type="submit" onClick={onClickSubmit}>Sign in</button>
         </div>
+        {errorMessage && <div>{errorMessage}</div>}
         <p className="mt-5 mb-3 text-muted">
           Forgot <a href="">Password?</a><Link to={"/signup"}>Sign up</Link>
         </p>
