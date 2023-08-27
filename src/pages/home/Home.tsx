@@ -21,7 +21,7 @@ export default function Home() {
             </div>
             <div className="col-md-4">
               <div className="h-100 p-5 text-bg-dark border rounded-3">
-                <h2>Game 2</h2>
+                <h2>Game 1 back</h2>
                 <p>description</p>
                 <Link to={"/game2"} className="btn btn-primary">PLAY</Link>
               </div>

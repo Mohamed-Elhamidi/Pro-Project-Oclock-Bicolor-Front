@@ -15,15 +15,8 @@ install
 install  -`npm install react-bootstrap-icons --save`
 
 
+yarn add redux
+yarn add react-redux redux @reduxjs/toolkit
 
-
-fetch(`${import.meta.env.VITE_API_URL}/api/game1`, {
-    mode: 'no-cors',
-
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json'
-    },
-  })
 
 

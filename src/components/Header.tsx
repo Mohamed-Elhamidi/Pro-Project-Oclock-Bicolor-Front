@@ -1,6 +1,17 @@
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { RootStateI } from "../store/CreateStore";
+import { setToken } from "../store/global";
 
 export default function Header() {
+  const token = useSelector((state: RootStateI) => state.global.token)
+  const dispatch = useDispatch()
+
+  const logOut = (e: any) => {
+    e.preventDefault()
+    dispatch(setToken(null)) // à regarder dispatch/ useDispatch/ setToken()
+    localStorage.removeItem("token");
+  }
   return (
     <nav className="navbar navbar-expand-lg navbar-light">
       <div className="container">
@@ -15,7 +26,7 @@ export default function Header() {
             <li className="nav-item dropdown"><a className="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Games</a>
               <div className="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                 <Link to={"/game1"} className="dropdown-item" >Game 1</Link>
-                <Link to={"/game2"} className="dropdown-item" >Game 2</Link>
+                <Link to={"/game2"} className="dropdown-item" >Game 1 back</Link>
                 <Link to={"/game3"} className="dropdown-item" >Game 3</Link>
               </div>
             </li>
@@ -24,7 +35,7 @@ export default function Header() {
 
           </ul>
           <ul className="navbar-nav d-none d-lg-flex ml-2 order-3">
-            <li className="nav-item"><Link to={"/auth"} className="nav-link" >AUTH</Link></li>
+            {token ? <><Link to={'/profile'}>USER</Link> <button type="button" onClick={logOut} >Logout</button></> : <li className="nav-item"><Link to={"/auth"} className="nav-link" >AUTH</Link></li>}
           </ul>
           <ul className="navbar-nav d-lg-none">
             <li className="nav-item-divider"></li>

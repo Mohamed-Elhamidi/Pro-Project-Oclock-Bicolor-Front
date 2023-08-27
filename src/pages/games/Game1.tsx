@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import { Navigate, redirect, useNavigate } from "react-router-dom"
+import { RootStateI } from "../../store/CreateStore"
 import "./Game.scss"
 
 // Définition du composant React Game1:
 
 export default function Game1() {
+
   // Utilisation de l'état (state) pour gérer les scores, les tours, le code hexadécimal, et les réponses
   //Cette ligne crée un état appelé `score` et une fonction setScore pour le mettre à jour. 
   // Au départ, score est défini à 0. Cela signifie que dans notre jeu, le score initial est de 0.
@@ -62,6 +66,12 @@ export default function Game1() {
       setHexa("")
       setAnswers([])
     }
+  }
+
+  const token = useSelector((state: RootStateI) => state.global.token)
+  const navigate = useNavigate();
+  if (!token) {
+    return <Navigate to="/error" />
   }
 
   return (

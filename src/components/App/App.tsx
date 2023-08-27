@@ -13,8 +13,18 @@ import SignUp from '../../pages/signup/SignUp';
 import Game1 from '../../pages/games/Game1';
 import Game2 from '../../pages/games/Game2';
 import Game3 from '../../pages/games/Game3';
+import Error from '../../pages/auth/error';
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { setToken } from '../../store/global';
 
 function App() {
+  const dispatch = useDispatch()
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    dispatch(setToken(token))
+  }, [])
+
   return (
     <>
       <div className="App">
@@ -28,6 +38,7 @@ function App() {
           <Route path='/auth' element={<Auth />} />
           <Route path='/signup' element={<SignUp />} />
           <Route path='/profile' element={<Profile />} />
+          <Route path='/error' element={<Error />} ></Route>
         </Routes>
         <Footer />
       </div>

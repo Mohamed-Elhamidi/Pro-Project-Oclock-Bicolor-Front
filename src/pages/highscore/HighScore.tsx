@@ -1,7 +1,17 @@
 import React from 'react'
 import Table from 'react-bootstrap/Table';
+import { useSelector } from 'react-redux';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { RootStateI } from '../../store/CreateStore';
 
 function HighScore() {
+  //sécurisé la route de highscore avec token
+  const token = useSelector((state: RootStateI) => state.global.token)
+  const navigate = useNavigate();
+  if (!token) {
+    return <Navigate to="/error" />
+    
+  }
   return (
     <div className="row">
       <div className="col">

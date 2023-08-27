@@ -1,11 +1,19 @@
 import "./Auth.scss";
-import { Link } from "react-router-dom";
+import { Link, Navigate, redirect, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setToken } from "../../store/global";
+import { RootStateI } from "../../store/CreateStore";
 
 export default function Auth() {
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+
+  const token = useSelector((state: RootStateI) => state.global.token)
+  const navigate = useNavigate();
+
+  const dispatch = useDispatch()
   const onClickSubmit = async (e: any) => {
     setErrorMessage('')
     e.preventDefault()
@@ -29,16 +37,15 @@ export default function Auth() {
     if (token) {// j'ai bien un token donc je peux récupérer le token pour le mémoriser dans l'application
       console.log(token)
 
+      // mémoriser dans l'application le token pour rediriger vers la page accueil
+      // setUser()
+      dispatch(setToken(token))
+      localStorage.setItem("token", token);
+
       // on a besoin de ce token pour savoir qu'on est authentifié dans l'application(BICOLOR FRONT)
       // on a besoin de ce token pour pouvoir accéder à des routes API (BICOLOR BACK) protégé
       // => envoyer le token lorsqu'on fait des appels API pour que le serveur sache qui fait le call API
       // => ai-je un token valid, et potentiellement vérifier les rôles de l'utilisateur(correspondant a ce token) correspondent aux droits des routes
-
-      // mémoriser dans l'application le token pour rediriger vers la page accueil
-      // setUser()
-
-      // rediriger vers la page accueil pour pouvoir commencer à jouer par exemple
-      // redirectHome()
 
       // je dois ajouter ce token dans le state de mon utilisateur
       // on pourrait mémoriser l'email ainsi que le token (email, token)
@@ -53,6 +60,12 @@ export default function Auth() {
   }
 
   //-----------//
+  // rediriger vers la page accueil pour pouvoir commencer à jouer par exemple
+  // redirectHome()
+
+  if (token) {
+    return <Navigate to="/" />
+  }
 
   return (
     <div className="auth-container d-flex justify-content-center">
