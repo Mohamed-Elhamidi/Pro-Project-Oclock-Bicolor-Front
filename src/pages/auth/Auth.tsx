@@ -4,16 +4,21 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setToken } from "../../store/global";
 import { RootStateI } from "../../store/CreateStore";
+import Cookies from "js-cookie";
 
 export default function Auth() {
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
+  //memorisé le token on a recuperé
   const token = useSelector((state: RootStateI) => state.global.token)
+
+  //navigate vers les page sécurisé en utilisant les token
   const navigate = useNavigate();
 
   const dispatch = useDispatch()
+
   const onClickSubmit = async (e: any) => {
     setErrorMessage('')
     e.preventDefault()
@@ -35,12 +40,15 @@ export default function Auth() {
 
     // je vérifie que j'ai bien un token dans la réponse
     if (token) {// j'ai bien un token donc je peux récupérer le token pour le mémoriser dans l'application
-      console.log(token)
 
       // mémoriser dans l'application le token pour rediriger vers la page accueil
       // setUser()
       dispatch(setToken(token))
-      localStorage.setItem("token", token);
+      const expireTime = new Date()
+      expireTime.setTime(expireTime.getTime() + 60 * 60 * 1000)
+      Cookies.set('token', token, { expires: expireTime })
+
+      // localStorage.setItem("token", token);
 
       // on a besoin de ce token pour savoir qu'on est authentifié dans l'application(BICOLOR FRONT)
       // on a besoin de ce token pour pouvoir accéder à des routes API (BICOLOR BACK) protégé

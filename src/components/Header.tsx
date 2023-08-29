@@ -1,3 +1,4 @@
+import Cookies from "js-cookie";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { RootStateI } from "../store/CreateStore";
@@ -10,7 +11,7 @@ export default function Header() {
   const logOut = (e: any) => {
     e.preventDefault()
     dispatch(setToken(null)) // à regarder dispatch/ useDispatch/ setToken()
-    localStorage.removeItem("token");
+    Cookies.remove("token");
   }
   return (
     <nav className="navbar navbar-expand-lg navbar-light">

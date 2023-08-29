@@ -15,15 +15,24 @@ import Game2 from '../../pages/games/Game2';
 import Game3 from '../../pages/games/Game3';
 import Error from '../../pages/auth/error';
 import { useDispatch } from 'react-redux';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { setToken } from '../../store/global';
+import Cookies from 'js-cookie';
 
 function App() {
   const dispatch = useDispatch()
+  const [errorMessage, setErrorMessage] = useState<string>("");
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get('token')
     dispatch(setToken(token))
+    // if (token) {
+    //   dispatch(setToken(token))
+    // }
+    //  else {
+    //   setErrorMessage('you need to login first')
+    // } ????
   }, [])
+
 
   return (
     <>

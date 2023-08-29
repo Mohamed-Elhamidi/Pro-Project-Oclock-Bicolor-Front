@@ -15,6 +15,4 @@ const globalStateSlice = createSlice({
 
 export default globalStateSlice.reducer
 
-export const {
-  setToken
-} = globalStateSlice.actions
+export const { setToken } = globalStateSlice.actions

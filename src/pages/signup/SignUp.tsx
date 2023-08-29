@@ -7,7 +7,7 @@ export default function Signup() {
   const [password, setPassword] = useState<string>("")
   const signUpSubmit = (e: any) => {
     e.preventDefault();
-    console.log(name, email, password)
+    
   }
 
   return (

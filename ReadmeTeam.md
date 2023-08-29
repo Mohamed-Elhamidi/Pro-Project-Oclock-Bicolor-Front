@@ -18,5 +18,7 @@ install  -`npm install react-bootstrap-icons --save`
 yarn add redux
 yarn add react-redux redux @reduxjs/toolkit
 
+npm install --save @types/js-cookie
+
 
 

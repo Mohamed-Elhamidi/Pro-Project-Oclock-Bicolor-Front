@@ -13,7 +13,6 @@ export default function Game2() {
 
   async function getGamedata() {
     if (!token) {
-      console.log('hohoho1')
       return
     }
     const response: Response = await fetch(
@@ -24,8 +23,9 @@ export default function Game2() {
         'Authorization': `Bearer ${token}`
       },
     })
+
     if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
+      throw new Error(`HTTP error! Status: ${response.status}`); // -?
     }
 
     const data: { options: string[], color: string, answer: string } = await response.json();
