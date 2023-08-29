@@ -16,8 +16,9 @@ import Game3 from '../../pages/games/Game3';
 import Error from '../../pages/auth/error';
 import { useDispatch } from 'react-redux';
 import { useEffect, useState } from 'react';
-import { setToken } from '../../store/global';
+import { setToken, setUser } from '../../store/global';
 import Cookies from 'js-cookie';
+import Admin from '../../pages/Admin/Admin';
 
 function App() {
   const dispatch = useDispatch()
@@ -25,12 +26,11 @@ function App() {
   useEffect(() => {
     const token = Cookies.get('token')
     dispatch(setToken(token))
-    // if (token) {
-    //   dispatch(setToken(token))
-    // }
-    //  else {
-    //   setErrorMessage('you need to login first')
-    // } ????
+    //recuperer user dans Cookies
+    const user = Cookies.get('user')
+    if (user) {
+      dispatch(setUser(JSON.parse(user)))
+    }
   }, [])
 
 
@@ -48,6 +48,7 @@ function App() {
           <Route path='/signup' element={<SignUp />} />
           <Route path='/profile' element={<Profile />} />
           <Route path='/error' element={<Error />} ></Route>
+          <Route path='/admin' element={<Admin />}></Route>
         </Routes>
         <Footer />
       </div>

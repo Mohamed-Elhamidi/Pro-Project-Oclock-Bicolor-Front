@@ -2,14 +2,18 @@ import "./Auth.scss";
 import { Link, Navigate, redirect, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setToken } from "../../store/global";
+import { setToken, setUser } from "../../store/global";
 import { RootStateI } from "../../store/CreateStore";
 import Cookies from "js-cookie";
+import { stringify } from "querystring";
+
 
 export default function Auth() {
+  const [roles, setRoles] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  
 
   //memorisé le token on a recuperé
   const token = useSelector((state: RootStateI) => state.global.token)
@@ -18,6 +22,16 @@ export default function Auth() {
   const navigate = useNavigate();
 
   const dispatch = useDispatch()
+
+  const parseJwt = (token: string) => {
+    var base64Url = token.split('.')[1];
+    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function (c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    return JSON.parse(jsonPayload);
+  }
 
   const onClickSubmit = async (e: any) => {
     setErrorMessage('')
@@ -33,7 +47,7 @@ export default function Auth() {
       headers: { // headers
         'Content-Type': 'application/json'// type de contenu,
       },
-      body: JSON.stringify(form)// le corps de la data que j'envoie au serveur (email / password)
+      body: JSON.stringify(form)// le corps de la data que j'envoie au serveur (email / password/ roles)
     })
 
     const { token } = await response.json();
@@ -41,13 +55,21 @@ export default function Auth() {
     // je vérifie que j'ai bien un token dans la réponse
     if (token) {// j'ai bien un token donc je peux récupérer le token pour le mémoriser dans l'application
 
+      //dispatcher role de user
+      const { username, roles, exp } = parseJwt(token);
+      dispatch(setUser({ username, roles, exp }))
+
       // mémoriser dans l'application le token pour rediriger vers la page accueil
       // setUser()
       dispatch(setToken(token))
-      const expireTime = new Date()
-      expireTime.setTime(expireTime.getTime() + 60 * 60 * 1000)
-      Cookies.set('token', token, { expires: expireTime })
 
+      Cookies.set('token', token, { expires: exp })
+
+      //memoriser user dans cookies
+      const userToString = JSON.stringify({username,roles,exp}) //transformer objet en string
+      Cookies.set('user', userToString, { expires: exp })
+
+      console.log(username, roles.includes("ROLE_ADMIN"))
       // localStorage.setItem("token", token);
 
       // on a besoin de ce token pour savoir qu'on est authentifié dans l'application(BICOLOR FRONT)
@@ -65,7 +87,8 @@ export default function Auth() {
       // je fais apparaitre une notification ou n'importe quoi pour dire à l'utilisateur que l'identification a fail
       setErrorMessage('CANNOT LOGIN')
     }
-  }
+  };
+
 
   //-----------//
   // rediriger vers la page accueil pour pouvoir commencer à jouer par exemple
@@ -85,6 +108,7 @@ export default function Auth() {
         <input type="password" id="inputPassword" className="form-control" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <div className="checkbox mb-3">
         </div>
+
         <div>
           <button className="btn btn-lg btn-primary btn-block" type="submit" onClick={onClickSubmit}>Sign in</button>
         </div>

@@ -2,17 +2,20 @@ import Cookies from "js-cookie";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { RootStateI } from "../store/CreateStore";
-import { setToken } from "../store/global";
+import { setToken, setUser } from "../store/global";
 
 export default function Header() {
   const token = useSelector((state: RootStateI) => state.global.token)
   const dispatch = useDispatch()
+  const user = useSelector((state: RootStateI) => state.global.user)
 
   const logOut = (e: any) => {
     e.preventDefault()
     dispatch(setToken(null)) // à regarder dispatch/ useDispatch/ setToken()
+    dispatch(setUser(null))
     Cookies.remove("token");
   }
+  console.log(user)
   return (
     <nav className="navbar navbar-expand-lg navbar-light">
       <div className="container">
@@ -33,14 +36,19 @@ export default function Header() {
             </li>
             <li className="nav-item"><Link to={"/"} className="nav-link">Home</Link></li>
             <li className="nav-item"><Link to={"/highscore"} className="nav-link">Highscore</Link></li>
-
+            {user && user.roles.includes("ROLE_ADMIN") && <li className="nav-item"><a href="http://0.0.0.0:8000/admin/users" className="nav-link" >Admin</a></li>}
           </ul>
           <ul className="navbar-nav d-none d-lg-flex ml-2 order-3">
-            {token ? <><Link to={'/profile'}>USER</Link> <button type="button" onClick={logOut} >Logout</button></> : <li className="nav-item"><Link to={"/auth"} className="nav-link" >AUTH</Link></li>}
+
+            {user ? <><Link to={'/profile'}>{user.username}</Link>
+              <button type="button" onClick={logOut} > Logout</button></>
+              : <li className="nav-item"><Link to={"/auth"} className="nav-link" >AUTH</Link></li>}
+
           </ul>
           <ul className="navbar-nav d-lg-none">
             <li className="nav-item-divider"></li>
             <li className="nav-item"><Link to={"/auth"} className="nav-link" >AUTH</Link></li>
+
           </ul>
         </div>
       </div>
