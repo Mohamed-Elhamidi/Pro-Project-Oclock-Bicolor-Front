@@ -16,7 +16,8 @@ export default function Game2() {
       return
     }
     const response: Response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/game1`, {// url API
+
+      `${import.meta.env.VITE_API_URL}/api/game/1`, {// url API
       method: 'GET',// method HTTP
       headers: { // headers
         'Content-Type': 'application/json',// type de contenu,
@@ -63,7 +64,7 @@ export default function Game2() {
   }
 
   return (
-    <div className="game1">
+    <div className="game1 text-white text-2xl">
       <div className="roundID">
         {round === 0 && <button className="startgame1" onClick={start}> Start </button>}
 

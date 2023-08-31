@@ -75,7 +75,7 @@ export default function Game1() {
   }
 
   return (
-    <div className="game1">
+    <div className="game1 text-white text-2xl">
       <div className="roundID">
         {round === 0 && <button className="startgame1" onClick={start}> Start </button>}
 
@@ -83,9 +83,9 @@ export default function Game1() {
           score round : {score} </div>
 
         <div>round:{round}</div>
-
+        <div className="text-white">
         <div className="question" style={{ backgroundColor: `${hexa}` }} >couleur random here</div>
-
+        </div>
         <div className="reponse">
           {answers.map(function (data) {
             return (
@@ -96,7 +96,7 @@ export default function Game1() {
           })}
         </div>
       </div>
-      <div>ranking Game 1</div>
+      <div className=" text-sm text-red-600 ">ranking Game 1</div>
     </div>
   )
 }

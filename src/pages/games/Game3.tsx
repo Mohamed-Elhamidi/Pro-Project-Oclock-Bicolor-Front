@@ -6,59 +6,76 @@ import { RootStateI } from '../../store/CreateStore'
 export default function Game3() {
   const [round, setRound] = useState<number>(0)
   const [score, setScore] = useState<number>(0)
-  const [hexas, setHexas] = useState<string[]>([])
+  const [answers, setAnswers] = useState<{ hex: string, name: string, exact: string }[]>([])
   const [question, setQuestion] = useState<string>("")
+  const [correctAnswer, setCorrectAnswer] = useState<string[]>([])
+  const token = useSelector((state: RootStateI) => state.global.token)
 
-  function start() {
-    setRound(0);
-    setScore(0);
-    startRound();
-  }
-
-  function GenerateRandomHex() {
-    const hexaCode = '0123456789ABCDEF';
-    let color = '#';
-    for (let i = 0; i < 6; i++) {
-      color += hexaCode[Math.floor(Math.random() * 16)];
+  async function getGamedata() {
+    if (!token) {
+      return
     }
-    return color;
+
+    const response: Response = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/game/3`, {// url API
+      method: 'GET',// method HTTP
+      headers: { // headers
+        'Content-Type': 'application/json',// type de contenu,
+        'Authorization': `Bearer ${token}`
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`); // -?
+    }
+
+    const data: {
+      options: [
+        {
+          hex: string, name: string, exact: string
+        }], color: string, answer: string[]
+    } = await response.json();
+    setAnswers(data.options)
+    setQuestion(data.color)
+    setCorrectAnswer(data.answer)
+  }
+  function start() {
+    setRound(0);// cette fonction est simplement donner la variable `round = 0`
+    setScore(0);// cette fonction est simplement donner la variable `score = 0`
+    startRound();//démarrer chaque tour du jeu en générant une nouvelle couleur hexadécimale à deviner
   }
 
   function startRound() {
-    setRound(round + 1)
-    let colors = []
-    for (let i = 0; i < 4; i++) {
-      colors.push(GenerateRandomHex())
-    }
-    setHexas(colors)
-    setQuestion(colors[Math.floor(Math.random() * 4)])
+    setRound(round + 1);
+    getGamedata()
   }
 
-  function submit(hexa: string) {
-    if (hexa === question) {
+  function submit(answer: string) {
+    if (answer === question) {
       setScore(score + 1)
     }
     if (round < 10) {
       startRound()
     } else {
       setRound(0)
-      setHexas([])
       setQuestion("")
+      setAnswers([])
     }
   }
 
-  const token = useSelector((state: RootStateI) => state.global.token)
-  const navigate = useNavigate();
-  if (!token) {
-    return <Navigate to="/error" />
-  }
+  // const navigate = useNavigate();
+  // if (!token) {
+  //   return <Navigate to="/error" />
+  // }""
+
   return (
-    <>
+    <div className="text-white text-2xl">
+
       <button type='button' onClick={start}> Start </button>
 
 
-      {hexas.map(function (data) {
-        return (<button type='button' style={{ backgroundColor: `${data}` }} key={data} onClick={() => submit(data)}> <div className='question' > Alors???? </div></button>)
+      {answers.map(function (data, key) {
+        return (<button type='button' style={{ backgroundColor: `${data}` }} key={key} onClick={() => submit(data.name)}> <div className='question' > Alors???? </div></button>)
       })}
 
 
@@ -66,7 +83,7 @@ export default function Game3() {
 
       <div className="currentScore"> score round : {score}</div>
       <div>round : {round}</div>
-    </>
+    </div>
   )
 }
 
