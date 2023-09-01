@@ -7,13 +7,14 @@ import App from './components/App/App';
 import store from './store/CreateStore';
 
 import './styles/index.scss';
+import './styles/tailwind.css'
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <Provider store={store}>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </Provider>
   </React.StrictMode>
 );

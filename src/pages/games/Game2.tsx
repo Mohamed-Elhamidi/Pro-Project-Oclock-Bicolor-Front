@@ -16,7 +16,7 @@ export default function Game2() {
       return
     }
     const response: Response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/game1`, {// url API
+      `${import.meta.env.VITE_API_URL}/api/game/1`, {// url API
       method: 'GET',// method HTTP
       headers: { // headers
         'Content-Type': 'application/json',// type de contenu,

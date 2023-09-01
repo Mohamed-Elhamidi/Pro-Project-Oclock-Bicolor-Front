@@ -8,17 +8,19 @@ Etape 1 : Installation React dans le projet
 
 
 install    
-          
-            
-          - `npm i --save @fortawesome/react-fontawesome@latest` ajouter pour react component
 
-install  -`npm install react-bootstrap-icons --save`
+`yarn add redux`
+`yarn add react-redux redux @reduxjs/toolkit`
 
+`npm install --save @types/js-cookie` - 28/08/2023
 
-yarn add redux
-yarn add react-redux redux @reduxjs/toolkit
+connectreact to server
+`npm run build`
 
-npm install --save @types/js-cookie - 28/08/2023
+Créer ficher tailwind.css  dans styles et copy paste cette ligne
+`@tailwind base;
+@tailwind components;
+@tailwind utilities;`
 
 
 

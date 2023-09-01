@@ -83,13 +83,12 @@ export default function Auth() {
       // instlaler redux
       // creer un store user
       // creer un setter de mon user (email, token)
-    } else { // je n'ai pas de token donc j'affiche une erreur
+    } else { 
+      // je n'ai pas de token donc j'affiche une erreur
       // je fais apparaitre une notification ou n'importe quoi pour dire à l'utilisateur que l'identification a fail
       setErrorMessage('CANNOT LOGIN')
     }
   };
-
-
   //-----------//
   // rediriger vers la page accueil pour pouvoir commencer à jouer par exemple
   // redirectHome()
