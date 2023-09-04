@@ -22,7 +22,7 @@ Créer ficher tailwind.css  dans styles et copy paste cette ligne
 @tailwind components;
 @tailwind utilities;`
 
-
+yarn add react-beautiful-dnd (game 2) (source  https://github.com/atlassian/react-beautiful-dnd)
 
 
 
