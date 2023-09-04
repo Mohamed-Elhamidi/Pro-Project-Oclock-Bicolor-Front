@@ -13,7 +13,7 @@ export default function Auth() {
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  
+
 
   //memorisé le token on a recuperé
   const token = useSelector((state: RootStateI) => state.global.token)
@@ -66,24 +66,13 @@ export default function Auth() {
       Cookies.set('token', token, { expires: exp })
 
       //memoriser user dans cookies
-      const userToString = JSON.stringify({username,roles,exp}) //transformer objet en string
+      const userToString = JSON.stringify({ username, roles, exp }) //transformer objet en string
       Cookies.set('user', userToString, { expires: exp })
 
       console.log(username, roles.includes("ROLE_ADMIN"))
       // localStorage.setItem("token", token);
 
-      // on a besoin de ce token pour savoir qu'on est authentifié dans l'application(BICOLOR FRONT)
-      // on a besoin de ce token pour pouvoir accéder à des routes API (BICOLOR BACK) protégé
-      // => envoyer le token lorsqu'on fait des appels API pour que le serveur sache qui fait le call API
-      // => ai-je un token valid, et potentiellement vérifier les rôles de l'utilisateur(correspondant a ce token) correspondent aux droits des routes
-
-      // je dois ajouter ce token dans le state de mon utilisateur
-      // on pourrait mémoriser l'email ainsi que le token (email, token)
-      // ah merde on n'a pas de store
-      // instlaler redux
-      // creer un store user
-      // creer un setter de mon user (email, token)
-    } else { 
+    } else {
       // je n'ai pas de token donc j'affiche une erreur
       // je fais apparaitre une notification ou n'importe quoi pour dire à l'utilisateur que l'identification a fail
       setErrorMessage('CANNOT LOGIN')
@@ -98,25 +87,69 @@ export default function Auth() {
   }
 
   return (
-    <div className="auth-container d-flex justify-content-center">
-      <form className="form-signin">
-        <h1 className="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label htmlFor="inputEmail" className="sr-only">Email address</label>
-        <input type="email" id="inputEmail" className="form-control" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
-        <label htmlFor="inputPassword" className="sr-only">Password</label>
-        <input type="password" id="inputPassword" className="form-control" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <div className="checkbox mb-3">
-        </div>
+    <section className="bg-gray-50 dark:bg-gray-900">
+      <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
 
-        <div>
-          <button className="btn btn-lg btn-primary btn-block" type="submit" onClick={onClickSubmit}>Sign in</button>
-        </div>
-        {errorMessage && <div>{errorMessage}</div>}
-        <p className="mt-5 mb-3 text-muted">
-          Forgot <a href="">Password?</a><Link to={"/signup"}>Sign up</Link>
-        </p>
-      </form>
+        <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 
+                      dark:bg-gray-800 dark:border-gray-700">
+          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
+            <h1 className="text-xl font-bold leading-tight tracking-tight 
+                        text-gray-900 md:text-2xl dark:text-white">
+              Sign in to your account
+            </h1>
+            <form className="space-y-4 md:space-y-6" action="#">
+              <div>
+                <label htmlFor="email"
+                  className="block mb-2 text-sm font-medium text-gray-900 
+                                  dark:text-white">Your email</label>
+                <input type="email"
+                  name="email"
+                  id="email"
+                  className="bg-gray-50 border border-gray-300 
+                                  text-gray-900 sm:text-sm rounded-lg 
+                                  focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 
+                                  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
+                                  dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="name@company.com"
+                  value={email} onChange={(e) => setEmail(e.target.value)}
+                  required />
+              </div>
+              <div>
+                <label htmlFor="password"
+                  className="block mb-2 text-sm font-medium 
+                                  text-gray-900 dark:text-white">Password</label>
+                <input type="password"
+                  name="password"
+                  id="password"
+                  placeholder="••••••••"
+                  className="bg-gray-50 border border-gray-300 
+                                  text-gray-900 sm:text-sm rounded-lg 
+                                  focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 
+                                  dark:bg-gray-700 dark:border-gray-600 
+                                  dark:placeholder-gray-400 dark:text-white 
+                                  dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  value={password} onChange={(e) => setPassword(e.target.value)}
+                  required />
+              </div>
+              <div className="flex items-center justify-between">
 
-    </div>
+              </div>
+              <button type="submit"
+                className="w-full px-2 py-1 border 
+                      border-slate-800 rounded-lg font-bold uppercase text-xs 
+                      bg-slate-400  
+                      -rotate-0 hover:rotate-2 transition-all "
+                onClick={onClickSubmit}>Sign in</button>
+              <p className="text-sm font-light text-gray-500 dark:text-gray-400">
+                Don’t have an account yet?<br />
+                <Link to={"/signup"}
+                  className="font-medium text-primary-600 hover:underline dark:text-primary-500">Sign up</Link>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
   )
 }

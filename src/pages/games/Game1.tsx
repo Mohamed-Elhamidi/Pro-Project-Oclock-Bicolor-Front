@@ -1,13 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { RootStateI } from '../../store/CreateStore'
 
-export default function Game2() {
-  const [round, setRound] = useState<number>(0)
-  const [score, setScore] = useState<number>(0)
 
-  const [colors, setQuestion] = useState<string[]>([])
+export default function Game1() {
+  const [score, setScore] = useState<number>(0)
+  const [round, setRound] = useState<number>(0)
+  const [hexa, setHexa] = useState<string>("")
+  const [correctAnswer, setCorrectAnswer] = useState<string>("")
+  const [answers, setAnswers] = useState<string[]>([])
 
   const token = useSelector((state: RootStateI) => state.global.token)
 
@@ -15,8 +17,9 @@ export default function Game2() {
     if (!token) {
       return
     }
+    //je recupere la logique de game/1 avec call API
     const response: Response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/game/2`, {// url API
+      `${import.meta.env.VITE_API_URL}/api/game/1`, {// url API
       method: 'GET',// method HTTP
       headers: { // headers
         'Content-Type': 'application/json',// type de contenu,
@@ -28,11 +31,34 @@ export default function Game2() {
       throw new Error(`HTTP error! Status: ${response.status}`); // -?
     }
 
-    const data: { colors: string[] } = await response.json();
 
-    setQuestion(data.colors)
+    const data: { options: string[], color: string, answer: string } = await response.json();
+    setHexa(data.color)
+    setAnswers(data.options)
+    setCorrectAnswer(data.answer)
+  }
 
+  //j'envoie le scoretotal pour le game/1 à la BDD
+  async function postScoredata() {
+    if (!token) {
+      return
+    }
+    const data = { score, 'id_jeu': 1 }
+    const responseScore: Response = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/score `, {// url API
+      method: 'POST',// method HTTP
+      headers: { // headers
+        'Content-Type': 'application/json',// type de contenu,
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(data)
+    })
 
+    if (!responseScore.ok) {
+      throw new Error(`HTTP error! Status: ${responseScore.status}`); // -?
+    }
+
+    const dataScore = await responseScore.json()
   }
   function start() {
     setRound(0);// cette fonction est simplement donner la variable `round = 0`
@@ -45,46 +71,62 @@ export default function Game2() {
     getGamedata()
   }
 
-  // function submit(answer: string) {
-  //   if (answer === question) {
-  //     setScore(score + 1)
-  //   }
-  //   if (round < 10) {
-  //     startRound()
-  //   } else {
-  //     setRound(0)
-  //     setQuestion("")
-  //     setAnswers([])
-  //   }
-  //   console.log(correctAnswer)
-  // }
+  function submit(answer: string) {
+    if (answer === hexa) {
+      setScore(score + 1)
+    }
+    if (round < 10) {
+      startRound()
+    } else {
+      setRound(0)
+      setHexa("")
+      setAnswers([])
+    }
+  }
+
+  function submitScoreFinal() {
+    postScoredata()
+    setRound(0)
+    setScore(0)
+  }
 
 
 
-  // const navigate = useNavigate();
+
   // if (!token) {
   //   return <Navigate to="/error" />
   // }
 
   return (
-    <>
-      <button type='button' className='text-white' onClick={start}> Start </button>
+    <div className="game1 flex flex-col items-center bg-slate-600  border border-slate-500">
+      <div className="roundID">
+        {round === 0 && <button className="startgame1" onClick={start}> Start </button>}
 
-      <div className='hexa-question text-white'> </div>
+        <div className="currentScore">
+          score round : {score} </div>
 
-      {/* {answers.map(function (data) {
-        //console.log(data)
-        return (
-          <button type='button'
-            style={{ backgroundColor: `${data.hex}` }}
-            key={data.hex} onClick={() => submit(data.hex)}>
-            <div className='question' > "je suis la bonne question" </div>
-          </button>)
-      })} */}
+        <div>round:{round}</div>
 
-      <div className="currentScore text-white"> score round : {score}</div>
-      <div className='text-white'>round : {round}</div>
-    </>
+        <div className="question border-double rounded-lg border-4 
+                      border-blue-500  p-10 my-2 w-2/5 h-44"
+              style={{ backgroundColor: `${hexa}` }} ></div>
+
+        {round < 10 && <div className="reponse ">
+          {answers.map(function (data) {
+            return (
+              <button type="button" className="m-2 bg-blue-500 hover:bg-blue-400 
+                                              text-white font-bold py-2 px-4 border-b-4 
+                                              border-blue-700 hover:border-blue-500 rounded"
+                      onClick={() => submit(data)}  >
+                {data}
+              </button>
+            )
+          })}
+        </div>}
+        {round === 10 && <button type='button' onClick={submitScoreFinal}>Submit</button>}
+      </div>
+      <div>ranking Game 1</div>
+    </div>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import './App.scss';
 import Home from '../../pages/home/Home';
 import HighScore from '../../pages/highscore/HighScore';
@@ -6,7 +6,7 @@ import Profile from '../../pages/profile/Profile';
 import Header from '../Header';
 import Footer from '../Footer';
 import Auth from '../../pages/auth/Auth';
-import SignUp from '../../pages/signup/SignUp';
+import SignUp from '../../pages/auth/SignUp';
 import Game1 from '../../pages/games/Game1';
 import Game2 from '../../pages/games/Game2';
 import Game3 from '../../pages/games/Game3';
@@ -15,20 +15,59 @@ import { useDispatch } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { setToken, setUser } from '../../store/global';
 import Cookies from 'js-cookie';
+import GameList from '../../pages/games/GameList';
+import { useSelector } from 'react-redux';
+import { RootStateI } from '../../store/CreateStore';
 
 
 function App() {
   const dispatch = useDispatch()
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const token = useSelector((state: RootStateI) => state.global.token)
+  const user = useSelector((state: RootStateI) => state.global.user)
+
+  console.log(token)
   useEffect(() => {
     const token = Cookies.get('token')
-    dispatch(setToken(token))
+
+    if (token) {
+      dispatch(setToken(token))
+    }
     //recuperer user dans Cookies
     const user = Cookies.get('user')
     if (user) {
-      dispatch(setUser(JSON.parse(user)))
+      console.log(token)
+      const data = JSON.parse(user)
+      const currentTime = Math.floor(Date.now() / 1000); //Date.now() : nombre de second compté de 1970 à presente
+      if (data.exp && (data.exp <= currentTime)) {
+        dispatch(setToken(null))
+        Cookies.remove('token')
+        dispatch(setUser(null))
+        Cookies.remove('user')
+      } else {
+        dispatch(setUser(data))
+      }
     }
   }, [])
+
+
+  //efface le token quand token expire
+  // useEffect(() => {
+  //   const user = Cookies.get('user')
+
+  //   if (user) {
+  //     const data = JSON.parse(user)
+  //     console.log(user, token)
+  //     const currentTime = Math.floor(Date.now() / 1000); //Date.now() : nombre de second compté de 1970 à presente
+  //     if (data.exp && (data.exp <= currentTime)) {
+  //       dispatch(setToken(null))
+  //       Cookies.remove('token')
+  //       dispatch(setUser(null))
+  //       Cookies.remove('user')
+  //     }
+  //   }
+  // }, [user])
+
 
 
   return (
@@ -36,12 +75,13 @@ function App() {
       <div className=''>
         <Header />
 
-        <div className='flex flex-col bg-slate-900 h-screen'>
+        <div className='flex flex-col bg-slate-900 h-screen '>
 
-          <div className='flex-1 p-4 container mx-auto'>
+          <div className='flex-1 p-2 container mx-auto'>
             <Routes>
               <Route path='/' element={<Home />} />
               <Route path='/highscore' element={<HighScore />} />
+              <Route path='/games' element={<GameList />} />
               <Route path='/game1' element={<Game1 />} />
               <Route path='/game2' element={<Game2 />} />
               <Route path='/game3' element={<Game3 />} />

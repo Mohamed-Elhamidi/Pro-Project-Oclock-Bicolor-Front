@@ -14,12 +14,15 @@ export default function Header() {
     dispatch(setToken(null)) // à regarder dispatch/ useDispatch/ setToken()
     dispatch(setUser(null))
     Cookies.remove("token");
+    Cookies.remove("user");
     console.log(Cookies.remove)
   }
-  console.log(user)
+  
   return (
 <div className='relative bg-slate-600  border border-slate-500'>
-            <div className="absolute flex justify-between left-0 right-0  rounded-lg p-4  bg-slate-800 bg-opacity-75 backdrop-filter backdrop-blur-sm filters m-4">
+            <div className="absolute flex justify-between left-0 right-0  rounded-lg p-4  
+                          bg-slate-800 bg-opacity-75 backdrop-filter 
+                          backdrop-blur-sm filters m-4">
               <div className='font-bold text-4xl text-white title'>
                 <Link to={"/"}>Bicolor</Link>
               </div>
@@ -38,7 +41,7 @@ export default function Header() {
                 
                 {user && user.roles.includes("ROLE_ADMIN") && 
                   <div className="text-white">
-                    <a href="http://0.0.0.0:8000/admin/users" className="nav-link" >Admin</a>
+                    <a href={`http://0.0.0.0:8000/admin/users/${token}`} className="nav-link" >Admin</a>
                   </div>}
 
                 <div className='text-white'>
