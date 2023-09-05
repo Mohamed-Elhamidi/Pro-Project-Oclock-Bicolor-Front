@@ -37,6 +37,30 @@ export default function Game2() {
     randomColors(data.colors)
 
   }
+
+  //j'envoie le scoretotal pour le game/3 à la BDD
+  async function postScoredata() {
+    if (!token) {
+      return
+    }
+    const data = { score, 'id_jeu': 2 }
+    const responseScore: Response = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/score `, {// url API
+      method: 'POST',// method HTTP
+      headers: { // headers
+        'Content-Type': 'application/json',// type de contenu,
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(data)
+    })
+
+    if (!responseScore.ok) {
+      throw new Error(`HTTP error! Status: ${responseScore.status}`); // -?
+    }
+
+    const dataScore = await responseScore.json()
+  }
+
   function start() {
     const emptyArray = new Array(10).fill('')
     setAnswerList(emptyArray)
@@ -46,7 +70,11 @@ export default function Game2() {
   }
 
   function startRound() {
-    setRound(round + 1);
+    if (round < 10) {
+      setRound(round + 1);
+    } else {
+      setRound(0)
+    }
     getGamedata()
   }
 
@@ -76,6 +104,12 @@ export default function Game2() {
     startRound()
   }
 
+  function submitScoreFinal() {
+    postScoredata()
+    setRound(0)
+    setScore(0)
+  }
+
   //je vais utilisé les table de questtionList(random) et table de answerList(etat initial)
 
   const onDragEnd = (result: any) => {
@@ -87,27 +121,26 @@ export default function Game2() {
 
     setQuestionList(updatedColors);
   };
-  // const navigate = useNavigate();
-  // if (!token) {
-  //   return <Navigate to="/error" />
-  // }
+  const navigate = useNavigate();
+  if (!token) {
+    return <Navigate to="/error" />
+  }
 
   return (
     <div className="game1 flex flex-col items-center bg-slate-600  border border-slate-500">
-      <button type='button' className='text-white' onClick={start}> Start </button>
+      {round === 0 && <button type='button' className='text-white' onClick={start}> Start </button>}
 
 
 
-      <DragDropContext onDragEnd={onDragEnd}>
+      {round < 10 && <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="table1" direction="horizontal">
           {(provided) => (
-            <div className='questions flex justify-center gap-2'
+            <div className='questions flex flex-col gap-2'
               ref={provided.innerRef}
               {...provided.droppableProps}
             >
               {questionList.map((question, index) => (
                 <Draggable
-                  key={question}
                   draggableId={question}
                   index={index}
                 >
@@ -119,7 +152,7 @@ export default function Game2() {
                     >
                       <div style={{ backgroundColor: question }}
                         className="text-white rounded-full border-2 
-                                        border-primary-100 px-6 pb-[6px] pt-2 text-xs ">
+                                    border-primary-100 px-6 pb-[6px] pt-2 text-xs ">
                         {question}
                       </div>
                     </div>
@@ -129,10 +162,23 @@ export default function Game2() {
             </div>
           )}
         </Droppable>
-      </DragDropContext>
+      </DragDropContext>}
 
 
-      <button type='button' className='text-white' onClick={submit}>submit</button>
+      {round < 10 && <button type='button' className='text-white' onClick={submit}>submit</button>}
+
+      {round === 10 && <button type='button' onClick={submitScoreFinal}
+        className='relative inline-flex items-center justify-center 
+                    p-4 px-5 py-3 overflow-hidden font-medium 
+                    text-indigo-600 transition duration-300 ease-out 
+                    rounded-full shadow-xl group hover:ring-1 hover:ring-purple-500'>
+        <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
+                        from-blue-600 via-purple-600 to-pink-700"></span>
+        <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
+                          transition duration-500 origin-bottom-left transform rotate-45 
+                          translate-x-24 bg-pink-500 rounded-full opacity-30 
+                          group-hover:rotate-90 ease"></span>
+        <span className="relative text-white">Submit total score</span></button>}
 
       <div className="currentScore text-white"> score round : {score}</div>
       <div className='text-white'>round : {round}</div>
