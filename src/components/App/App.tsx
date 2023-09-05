@@ -26,7 +26,7 @@ function App() {
   const token = useSelector((state: RootStateI) => state.global.token)
   const user = useSelector((state: RootStateI) => state.global.user)
 
-  console.log(token)
+  //console.log(token)
   useEffect(() => {
     const token = Cookies.get('token')
 
@@ -36,7 +36,7 @@ function App() {
     //recuperer user dans Cookies
     const user = Cookies.get('user')
     if (user) {
-      console.log(token)
+      //console.log(token)
       const data = JSON.parse(user)
       const currentTime = Math.floor(Date.now() / 1000); //Date.now() : nombre de second compté de 1970 à presente
       if (data.exp && (data.exp <= currentTime)) {

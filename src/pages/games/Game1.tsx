@@ -93,9 +93,9 @@ export default function Game1() {
 
 
 
-  // if (!token) {
-  //   return <Navigate to="/error" />
-  // }
+  if (!token) {
+    return <Navigate to="/error" />
+  }
 
   return (
     <div className="game1 flex flex-col items-center bg-slate-600  border border-slate-500">
@@ -109,7 +109,7 @@ export default function Game1() {
 
         <div className="question border-double rounded-lg border-4 
                       border-blue-500  p-10 my-2 w-2/5 h-44"
-              style={{ backgroundColor: `${hexa}` }} ></div>
+          style={{ backgroundColor: `${hexa}` }} ></div>
 
         {round < 10 && <div className="reponse ">
           {answers.map(function (data) {
@@ -117,16 +117,30 @@ export default function Game1() {
               <button type="button" className="m-2 bg-blue-500 hover:bg-blue-400 
                                               text-white font-bold py-2 px-4 border-b-4 
                                               border-blue-700 hover:border-blue-500 rounded"
-                      onClick={() => submit(data)}  >
+                onClick={() => submit(data)}  >
                 {data}
               </button>
             )
           })}
         </div>}
-        {round === 10 && <button type='button' onClick={submitScoreFinal}>Submit</button>}
+        {round === 10 && <button type='button' onClick={submitScoreFinal}
+          className='relative inline-flex items-center justify-center 
+                    p-4 px-5 py-3 overflow-hidden font-medium 
+                    text-indigo-600 transition duration-300 ease-out 
+                    rounded-full shadow-xl group hover:ring-1 hover:ring-purple-500'>
+          <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
+                        from-blue-600 via-purple-600 to-pink-700"></span>
+          <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
+                          transition duration-500 origin-bottom-left transform rotate-45 
+                          translate-x-24 bg-pink-500 rounded-full opacity-30 
+                          group-hover:rotate-90 ease"></span>
+          <span className="relative text-white">Submit</span></button>}
       </div>
       <div>ranking Game 1</div>
     </div>
+
+
+
   )
 }
 
