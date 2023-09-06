@@ -25,7 +25,7 @@ export default function GameList(){
             <Link to={"/game1"}>
               <div className="relative overflow-hidden rounded-xl">
                 <img  className='h-64 w-full object-cover hover:scale-150 transition-all rounded-xl' 
-                      src="https://picsum.photos/720/1280?id=2" 
+                      src="./assets/Bicolor-Background/25.jpg" 
                       alt="" />
                 <div className="absolute text-center py-2 
                                 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl 
@@ -38,7 +38,7 @@ export default function GameList(){
             </Link>
             <div className="relative overflow-hidden  rounded-xl">
               <Link to={"/game2"}>
-                <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="https://picsum.photos/720/1280?id=3" alt="" />
+                <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="./assets/Bicolor-Background/23.jpg" alt="" />
                 <div className="absolute text-center py-2 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl rounded-xl">
                   <div className="text-white font-semibold  text-sm uppercase">
                     classify colors
@@ -47,9 +47,9 @@ export default function GameList(){
               </Link>
             </div>
 
-            <div className="relative overflow-hidden ">
+            <div className="relative overflow-hidden rounded-xl ">
               <Link to={"/game3"}>
-                <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="https://picsum.photos/720/1280?id=4" alt="" />
+                <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="./assets/Bicolor-Background/22.jpg" alt="" />
                 <div className="absolute text-center py-2 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl rounded-xl">
                   <div className="text-white font-semibold text-sm uppercase">
                     guess the hexa color
@@ -59,7 +59,16 @@ export default function GameList(){
             </div>
             <div className="relative bg-slate-950 overflow-hidden  rounded-xl">
 
-
+            {/* <Link to={"/game4"}> */}
+            <div className="relative overflow-hidden ">
+                <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="./assets/Bicolor-Background/24.jpg" alt="" />
+                <div className="absolute text-center py-2 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl rounded-xl">
+                  <div className="text-white font-semibold text-sm uppercase">
+                    next game coming soon
+                  </div>
+                </div>
+            </div>
+            {/* </Link> */}
             </div>
           </div>
         </div>
