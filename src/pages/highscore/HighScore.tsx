@@ -88,7 +88,14 @@ function HighScore() {
       </div>
     </div>)
   }
+  //je veux afficher le name , adress mail, et le score de chaque user
+  //chaque user, je veux aussi afficher le jeu et le score de ce jeu
+  //je veux trié le plus haut score dans le 1er classment (jeux melange)
+  //je veux trié le plus haut score d'1 jeu dans le classement
+  //je veux chercher un user ( avec les scores de tou les jeux qu'il joue)
+  //je veux chercher un jeu (avec le classement de tous les joueur)
 
+  //useEffect utilise pour chaque rechargement de la page
   useEffect(() => {
     getScoreData()
 
