@@ -17,9 +17,7 @@ function HighScore() {
   //sécurisé la route de highscore avec token
   const token = useSelector((state: RootStateI) => state.global.token)
   const [highscoreData, setHighscoreData] = useState<HighScoreType[]>([])
-  const [searchUserId, setSearchUserId] = useState<string>("")
-  const [searchGameId, setSearchGameId] = useState<string>("")
-
+  const [gameById, setGameById] = useState<number>(0)
   //on fait un call API afin de Récuperer tous les scores
   async function getScoreData() {
     if (!token) {
@@ -39,52 +37,7 @@ function HighScore() {
     }
     const data: HighScoreType[] = await response.json()
     setHighscoreData(data)
-    
     console.log(data)
-
-  }
-
-  async function getHighscoreByUserId() {
-    if (!token) {
-      return
-    }
-    const response: Response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/score/${searchUserId}/user`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-    }
-    )
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`); // -?
-    }
-    const data: HighScoreType[] = await response.json()
-    setHighscoreData(data)
-
-
-  }
-
-  async function getGameById() {
-    if (!token) {
-      return
-    }
-    const response: Response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/score/${searchGameId}/game`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-    }
-    )
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`); // -?
-    }
-    const data: HighScoreType[] = await response.json()
-    setHighscoreData(data)
-
   }
 
   function renderHighscoreRow(row: HighScoreType, index: number) {
@@ -92,7 +45,7 @@ function HighScore() {
     return (<div className="flex items-center justify-between 
     bg-slate-800 p-2 rounded-lg border 
     border-slate-700 ">
-      <div className="flex items-center gap-4 xl:gap-16">
+      <div className="flex items-center gap-6 xl:gap-16">
         <div className='cursor-pointer select-none'>
           <img src="https://i.pravatar.cc/300?id=16"
             className='h-12 w-12 rounded-full border-2 border-slate-900'
@@ -100,7 +53,23 @@ function HighScore() {
         </div>
         <div className="flex flex-col gap-1 leading-none">
           <div className="text-xs font-semibold text-white opacity-50">Email</div>
-          <div className="text-white text-xs xl:text-md font-semibold">{row.id_user.email}</div>
+          <div className="text-white text-xs xl:text-md font-semibold">{row.id_user.name}</div>
+        </div>
+        <div className="flex flex-col gap-1 leading-none">
+          <div className="text-xs font-semibold text-white opacity-50">Game</div>
+          <div className="text-white font-semibold text-xs xl:text-md">{row.id_game.name}</div>
+        </div>
+        <div className="flex flex-col gap-1 leading-none">
+          <div className="text-xs font-semibold text-white opacity-50">Score</div>
+          <div className="text-white font-semibold text-xs xl:text-md">{row.nbPoints}</div>
+        </div>
+        <div className="flex flex-col gap-1 leading-none">
+          <div className="text-xs font-semibold text-white opacity-50">Game</div>
+          <div className="text-white font-semibold text-xs xl:text-md">{row.id_game.name}</div>
+        </div>
+        <div className="flex flex-col gap-1 leading-none">
+          <div className="text-xs font-semibold text-white opacity-50">Score</div>
+          <div className="text-white font-semibold text-xs xl:text-md">{row.nbPoints}</div>
         </div>
         <div className="flex flex-col gap-1 leading-none">
           <div className="text-xs font-semibold text-white opacity-50">Game</div>
@@ -119,14 +88,7 @@ function HighScore() {
       </div>
     </div>)
   }
-  //je veux afficher le name , adress mail, et le score de chaque user
-  //chaque user, je veux aussi afficher le jeu et le score de ce jeu
-  //je veux trié le plus haut score dans le 1er classment (jeux melange)
-  //je veux trié le plus haut score d'1 jeu dans le classement
-  //je veux chercher un user ( avec les scores de tou les jeux qu'il joue)
-  //je veux chercher un jeu (avec le classement de tous les joueur)
 
-  //useEffect utilise pour chaque rechargement de la page
   useEffect(() => {
     getScoreData()
 
@@ -146,20 +108,10 @@ function HighScore() {
           <div className="font-semibold text-white text-lg">Classement des joueurs</div>
         </div>
 
-        <div className="flex gap-1 items-center">
-          <div className="font-semibold text-white text-lg">Recheche un joueur</div>
-          <input type="text" value={searchUserId} onChange={(e) => setSearchUserId(e.target.value)} />
-          <button type='button' className='text-white' onClick={getHighscoreByUserId}>Recheche</button>
-        </div>
-
-        <div className="flex gap-1 items-center">
-          <div className="font-semibold text-white text-lg">Recheche un jeu</div>
-          <input type="text" value={searchGameId} onChange={(e) => setSearchGameId(e.target.value)} />
-          <button type='button' className='text-white' onClick={getGameById}>Recheche</button>
-        </div>
 
       </div>
-      <div className="w-full flex flex-col gap-4">
+      <div className="w-full flex flex-col gap-4"
+        style={{ maxHeight: "70vh", overflow: "scroll" }}>
         {highscoreData.length > 0 && highscoreData.map((row, index) => renderHighscoreRow(row, index))}
 
       </div>

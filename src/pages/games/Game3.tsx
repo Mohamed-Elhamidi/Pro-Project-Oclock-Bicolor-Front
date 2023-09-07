@@ -94,44 +94,102 @@ export default function Game3() {
     setScore(0)
   }
 
-  // const navigate = useNavigate();
-  // if (!token) {
-  //   return <Navigate to="/error" />
-  // }
+  const navigate = useNavigate();
+  if (!token) {
+    return <Navigate to="/error" />
+  }
 
   return (
-    <div className='flex flex-col gap -4'>
-      <button type='button' className='text-white' onClick={start}> Start </button>
+    <div className=''>
+      <div className='game1 text-white ring-8 ring-teal-600 
+                      shadow-2xl shadow-teal-700 
+                      w-full rounded-3xl border border-red-500 mt-10'>
+        <section className='flex flex-col items-center'>
+          <div className="leaf">
+            <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
+
+          </div>
+
+          <div className="leaf leaf1">
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>O'clock</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Bicolor</div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>AHAHAHA</div>
+          </div>
+
+          <div className="leaf leaf2">
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>LOSER</div>
+
+          </div>
+
+          <button type='button' className='text-white m-1' style={{ zIndex: 999 }} onClick={start}> Start </button>
 
 
-      {round < 10 && <div className='flex flex-col pt-20 gap-4'>
-        <div className='hexa-question text-white text-center rounded-full border-2 
-                                        border-primary-100 px-6 pb-[6px]
-                                        w-1/3 
-                                         text-xs'> {question}</div>
-        <div>
-          {answers.map(function (data) {
-            //console.log(data)
-            return (
-              <button type='button'
-                style={{ backgroundColor: `${data.hex}` }}
-                onClick={() => submit(data.hex)}
-                className=' border-double rounded-lg border-4 
-              border-blue-500  p-10 my-2 h-44'>
-                <div className='question' > "it's the right answer" </div>
-              </button>)
-          })}
-        </div>
-      </div>}
-      {round === 10 && <button type='button' onClick={submitScoreFinal}
-        className='bg-teal-50'>Submit</button>}
+          {round < 10 && <div className='flex flex-col pt-5 gap-4'>
+            {/* button question */}
+            <div className="mb-4">
+              <button type="button" className='flex items-center justify-center 
+                                                max-w-sm w-48 bg-gradient-to-r 
+                                              from-indigo-500 via-pink-500 to-yellow-500 
+                                              hover:from-indigo-600 hover:via-pink-600 
+                                              hover:to-red-600 focus:outline-none 
+                                              text-white text-xl uppercase font-bold 
+                                              shadow-md rounded-full mx-auto py-1 '>
+                <div className="flex sm:flex-cols-12 gap-2">
+                  <div className="col-span-2 pt-2">{question}</div>
+                </div>
+              </button>
+            </div>
+            {/* button question */}
+            <div style={{ zIndex: 999 }}> {answers.map(function (data) {
+              //console.log(data)
+              return (
+                <button key={data.hex} type='button'
+                  style={{ zIndex: 999, backgroundColor: `${data.hex}` }}
+                  onClick={() => submit(data.hex)}
+                  className=' border-double rounded-full border-4 
+                              border-blue-500  p-8 my-2 h-35'>
+                  <div className='question' > "BICOLOR" </div>
+                </button>)
+            })}
+            </div>
+          </div>}
+          {round === 10 && <button type='button' onClick={submitScoreFinal}
+            className='relative inline-flex items-center justify-center 
+                    p-4 px-5 py-3 overflow-hidden font-medium 
+                    text-indigo-600 transition duration-300 ease-out 
+                    rounded-full shadow-xl group hover:ring-1 hover:ring-purple-500'>
+            <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
+                        from-blue-600 via-purple-600 to-pink-700"></span>
+            <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
+                          transition duration-500 origin-bottom-left transform rotate-45 
+                          translate-x-24 bg-pink-500 rounded-full opacity-30 
+                          group-hover:rotate-90 ease"></span>
+            <span className="relative text-white">Valide</span></button>}
 
-      <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
+          <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
                                               text-white font-bold py-2 px-4 border-b-4 
-                                              border-blue-700 hover:border-blue-500 rounded"> score round : {score}</div>
-      <div className='m-2 bg-blue-500 hover:bg-blue-400 
+                                              border-blue-700 hover:border-blue-500 rounded"> Points : {score}</div>
+          <div className='m-2 bg-blue-500 hover:bg-blue-400 
                     text-white font-bold py-2 px-4 border-b-4 
-                    border-blue-700 hover:border-blue-500 rounded'>round : {round}</div>
+                    border-blue-700 hover:border-blue-500 rounded'>Tour : {round}
+          </div>
+        </section>
+      </div>
+
+      {/* regle de jeu */}
+      <div className='wrapper mx-24 my-9 
+                      ring-8 ring--600 rounded-3xl 
+                      border border-green-300 shadow-2xl shadow-blue-800'>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <h2 className='text-xl font-bold'>Trouve quelle couleur correspond au nom affiché parmi les 4 propositions !</h2>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
+      </div>
     </div>
   )
 }

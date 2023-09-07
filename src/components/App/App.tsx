@@ -72,24 +72,28 @@ function App() {
 
   return (
     <>
-      <div className=''>
+      <div className='bg-slate-800 '>
+
         <Header />
-        <div className='flex flex-col bg-slate-900 h-screen '>
-          <div className='flex-1 p-2 container mx-auto'>
-            <Routes>
-              <Route path='/' element={<Home />} />
-              <Route path='/highscore' element={<HighScore />} />
-              <Route path='/games' element={<GameList />} />
-              <Route path='/game1' element={<Game1 />} />
-              <Route path='/game2' element={<Game2 />} />
-              <Route path='/game3' element={<Game3 />} />
-              <Route path='/auth' element={<Auth />} />
-              <Route path='/signup' element={<SignUp />} />
-              <Route path='/profile' element={<Profile />} />
-              <Route path='/error' element={<Error />} ></Route>
-            </Routes>
-          </div>
+
+
+        <div className='flex-1 flex-col items-center justify-between 
+                        p-2 container mx-auto bg-slate-800 h-screen'>
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='/highscore' element={<HighScore />} />
+            <Route path='/games' element={<GameList />} />
+            <Route path='/game1' element={<Game1 />} />
+            <Route path='/game2' element={<Game2 />} />
+            <Route path='/game3' element={<Game3 />} />
+            <Route path='/auth' element={<Auth />} />
+            <Route path='/signup' element={<SignUp />} />
+            <Route path='/profile' element={<Profile />} />
+            <Route path='/error' element={<Error />} ></Route>
+          </Routes>
         </div>
+
+
         <Footer />
       </div>
     </>

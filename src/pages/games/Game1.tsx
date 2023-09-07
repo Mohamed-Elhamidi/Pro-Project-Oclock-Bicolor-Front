@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { RootStateI } from '../../store/CreateStore'
-
+import './Game.scss';
 
 export default function Game1() {
   const [score, setScore] = useState<number>(0)
@@ -93,39 +93,95 @@ export default function Game1() {
 
 
 
-  // if (!token) {
-  //   return <Navigate to="/error" />
-  // }
+  if (!token) {
+    return <Navigate to="/error" />
+  }
 
   return (
-    <div className="game1 flex flex-col items-center bg-slate-600  border border-slate-500">
-      <div className="roundID">
-        {round === 0 && <button className="startgame1" onClick={start}> Start </button>}
+    <div className=''>
+      <div className="game1 text-white ring-8 ring-teal-600 
+                      shadow-2xl shadow-teal-700 
+                      w-full rounded-3xl border border-red-500 mt-10">
 
-        <div className="currentScore">
-          score round : {score} </div>
+        <section className='flex flex-col items-center'>
+          <div className="leaf">
+            <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
 
-        <div>round:{round}</div>
+          </div>
 
-        <div className="question border-double rounded-lg border-4 
-                      border-blue-500  p-10 my-2 w-2/5 h-44"
+          <div className="leaf leaf1">
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>O'clock</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Bicolor</div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>AHAHAHA</div>
+          </div>
+
+          <div className="leaf leaf2">
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>LOSER</div>
+
+          </div>
+
+          <div className="roundID " style={{ zIndex: 999 }}>
+            {round === 0 && <button className="startgame1" onClick={start}> START </button>}
+
+            <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
+                                            text-white font-bold py-2 px-4 border-b-4 
+                                            border-blue-700 hover:border-blue-500 rounded">Points:{score}
+            </div>
+
+
+            <div className='m-2 bg-blue-500 hover:bg-blue-400 
+                    text-white font-bold py-2 px-4 border-b-4 
+                    border-blue-700 hover:border-blue-500 rounded'>Tour:{round}
+            </div>
+
+            <div className="question border-double rounded-xl border-4 
+                          border-yellow-500  p-10 my-2 w-2/5 h-44 shadow-lg shadow-yellow-700"
               style={{ backgroundColor: `${hexa}` }} ></div>
 
-        {round < 10 && <div className="reponse ">
-          {answers.map(function (data) {
-            return (
-              <button type="button" className="m-2 bg-blue-500 hover:bg-blue-400 
+            {round < 10 && <div className="reponse ">
+              {answers.map(function (data) {
+                return (
+                  <button type="button" className="m-2 bg-blue-500 hover:bg-blue-400 
                                               text-white font-bold py-2 px-4 border-b-4 
                                               border-blue-700 hover:border-blue-500 rounded"
-                      onClick={() => submit(data)}  >
-                {data}
-              </button>
-            )
-          })}
-        </div>}
-        {round === 10 && <button type='button' onClick={submitScoreFinal}>Submit</button>}
+                    onClick={() => submit(data)}  >
+                    {data}
+                  </button>
+                )
+              })}
+            </div>}
+            {round === 10 && <button type='button' onClick={submitScoreFinal}
+              className='relative inline-flex items-center justify-center 
+                    p-4 px-5 py-3 overflow-hidden font-medium 
+                    text-indigo-600 transition duration-300 ease-out 
+                    rounded-full shadow-xl group hover:ring-1 hover:ring-purple-500'>
+              <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
+                        from-blue-600 via-purple-600 to-pink-700"></span>
+              <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
+                          transition duration-500 origin-bottom-left transform rotate-45 
+                          translate-x-24 bg-pink-500 rounded-full opacity-30 
+                          group-hover:rotate-90 ease"></span>
+              <span className="relative text-white">Validé</span></button>}
+          </div>
+          <div>ranking Game 1</div>
+        </section>
       </div>
-      <div>ranking Game 1</div>
+
+      {/* regle de jeu */}
+      <div className='wrapper mx-24 my-10 
+                      ring-8 ring--600 rounded-3xl 
+                      border border-green-300 shadow-2xl shadow-blue-800'>
+        <div className='text-white uppercase font-bold'>Game1-règle </div>
+        <div className='text-white uppercase font-bold'>Game1-règle </div>
+        <h2 className='text-xl font-bold'>Détermine quel code hexadécimal correspond à la couleur affiché parmi les 4 propositions !</h2>
+        <div className='text-white uppercase font-bold'>Game1-règle </div>
+        <div className='text-white uppercase font-bold'>Game1-règle </div>
+      </div>
+
     </div>
   )
 }
