@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export default function Home() {
   return (
     <>
-      
+
       <div className="flex flex-col xl:flex-row gap-4 h-full">
         <div className="w-full xl:w-2/3 flex flex-col gap-4">
 
@@ -131,7 +131,10 @@ export default function Home() {
               <div className="font-semibold text-white text-lg">Liste des jeux</div>
               <div className="text-white text-opacity-50">(3)</div>
             </div>
-            <div className="px-2 py-1 border border-slate-800 rounded-lg font-bold uppercase text-xs bg-slate-400 rotate-3 hover:rotate-0 transition-all">Voir plus</div>
+            <div className="px-2 py-1 border border-slate-800 rounded-lg 
+                            font-bold uppercase text-xs 
+                            bg-slate-400 rotate-3 
+                            hover:rotate-0 transition-all">Voir plus</div>
           </div>
 
 
@@ -161,7 +164,7 @@ export default function Home() {
               </div>
             </Link>
             <Link to={"/game3"}>
-              <div className="relative overflow-hidden ">
+              <div className="relative overflow-hidden rounded-xl">
                 <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="./assets/Bicolor-Background/22.jpg" alt="" />
                 <div className="absolute text-center py-2 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl rounded-xl">
                   <div className="text-white font-semibold text-sm uppercase">
@@ -173,14 +176,14 @@ export default function Home() {
 
             {/* <div className="relative bg-slate-950 overflow-hidden  rounded-xl "> </div> */}
             <Link to={"/game4"}>
-            <div className="relative overflow-hidden ">
+              <div className="relative overflow-hidden rounded-xl">
                 <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="./assets/Bicolor-Background/24.jpg" alt="" />
                 <div className="absolute text-center py-2 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl rounded-xl">
                   <div className="text-white font-semibold text-sm uppercase">
                     next game coming soon
                   </div>
                 </div>
-            </div>
+              </div>
             </Link>
           </div>
         </div>
