@@ -18,6 +18,7 @@ import Cookies from 'js-cookie';
 import GameList from '../../pages/games/GameList';
 import { useSelector } from 'react-redux';
 import { RootStateI } from '../../store/CreateStore';
+import Legal_Notice from '../../pages/legal_Notice/Legal_Notice';
 
 
 function App() {
@@ -90,6 +91,7 @@ function App() {
             <Route path='/signup' element={<SignUp />} />
             <Route path='/profile' element={<Profile />} />
             <Route path='/error' element={<Error />} ></Route>
+            <Route path='/legal_Notice' element={<Legal_Notice />} ></Route>
           </Routes>
         </div>
 
