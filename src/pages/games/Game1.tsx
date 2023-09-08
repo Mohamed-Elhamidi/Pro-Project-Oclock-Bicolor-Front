@@ -90,9 +90,6 @@ export default function Game1() {
     setScore(0)
   }
 
-
-
-
   if (!token) {
     return <Navigate to="/error" />
   }
@@ -104,32 +101,48 @@ export default function Game1() {
                       w-full rounded-3xl border border-red-500 mt-10">
 
         <section className='flex flex-col items-center'>
-          <div className="leaf">
-            <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
 
+          <div style={{ zIndex: 0 }}>
+            <div className="leaf">
+              <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
+              <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
+              <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
+
+            </div>
+
+            <div className="leaf leaf1">
+              <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>Mug-O'clock</div>
+              <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>React-Symfony</div>
+              <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Damien--Thomas</div>
+            </div>
+
+            <div className="leaf leaf2">
+              <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
+              <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
+              <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega</div>
+
+            </div>
           </div>
-
-          <div className="leaf leaf1">
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>O'clock</div>
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Bicolor</div>
-            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>AHAHAHA</div>
+          <div className="roundID "  >
+          {round === 0 &&
+        <div className="b mx-auto h-16 w-64 flex justify-center items-center"
+            style={{ zIndex: 999 }}>
+          <div className="i h-10 w-56 bg-gradient-to-br 
+                from-yellow-300 to-red-600 items-center rounded-full 
+                shadow-2xl cursor-pointer absolute overflow-hidden 
+                transform hover:scale-x-110 hover:scale-y-105 
+                transition duration-100 ease-out">
           </div>
-
-          <div className="leaf leaf2">
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
-            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>LOSER</div>
-
-          </div>
-
-          <div className="roundID " style={{ zIndex: 999 }}>
-            {round === 0 && <button className="startgame1" onClick={start}> START </button>}
+          <button className="startgame1 text-center 
+                    text-white font-semibold z-10 "
+                  onClick={start}
+                  > START
+          </button>
+        </div>}
 
             <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
                                             text-white font-bold py-2 px-4 border-b-4 
-                                            border-blue-700 hover:border-blue-500 rounded">Points:{score}
+                                            border-blue-700 hover:border-blue-500 rounded">Score:{score}
             </div>
 
 
@@ -145,9 +158,10 @@ export default function Game1() {
             {round < 10 && <div className="reponse ">
               {answers.map(function (data) {
                 return (
-                  <button type="button" className="m-2 bg-blue-500 hover:bg-blue-400 
-                                              text-white font-bold py-2 px-4 border-b-4 
-                                              border-blue-700 hover:border-blue-500 rounded"
+                  <button type="button" 
+                          className="m-2 bg-blue-500 hover:bg-blue-400 
+                                  text-white font-bold py-2 px-4 border-b-4 
+                                  border-blue-700 hover:border-blue-500 rounded"
                     onClick={() => submit(data)}  >
                     {data}
                   </button>
@@ -165,9 +179,9 @@ export default function Game1() {
                           transition duration-500 origin-bottom-left transform rotate-45 
                           translate-x-24 bg-pink-500 rounded-full opacity-30 
                           group-hover:rotate-90 ease"></span>
-              <span className="relative text-white">Validé</span></button>}
+              <span className="relative text-white">Valider</span></button>}
           </div>
-          <div>ranking Game 1</div>
+
         </section>
       </div>
 

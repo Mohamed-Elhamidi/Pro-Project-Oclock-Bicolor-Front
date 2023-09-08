@@ -17,7 +17,7 @@ export default function GameList(){
               <div className="font-semibold text-white text-lg">Liste des jeux</div>
               <div className="text-white text-opacity-50">(3)</div>
             </div>
-            <div className="px-2 py-1 border border-slate-800 rounded-lg font-bold uppercase text-xs bg-slate-400 rotate-3 hover:rotate-0 transition-all">Voir plus</div>
+            
           </div>
 
 

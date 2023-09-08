@@ -13,8 +13,13 @@ export default function Home() {
               <div className="font-semibold text-white text-lg">Classement des joueurs</div>
               <div className="text-white text-opacity-50">(199)</div>
             </div>
-            <div className="px-2 py-1 border border-slate-800 rounded-lg font-bold uppercase text-xs bg-slate-400  -rotate-3 hover:rotate-0 transition-all">Voir plus</div>
+            <Link to={'/highscore'} ><button type="button" className="px-2 py-1 border border-slate-800 
+                            rounded-lg font-bold uppercase text-xs 
+                            bg-slate-400  -rotate-3 hover:rotate-0 
+                            transition-all">Voir plus
+            </button></Link>
           </div>
+
           <div className="w-full flex flex-col gap-4">
             <div className="flex items-center justify-between bg-slate-800 p-2 rounded-lg border border-slate-700 ">
               <div className="flex items-center gap-4 xl:gap-16">
@@ -131,10 +136,12 @@ export default function Home() {
               <div className="font-semibold text-white text-lg">Liste des jeux</div>
               <div className="text-white text-opacity-50">(3)</div>
             </div>
-            <div className="px-2 py-1 border border-slate-800 rounded-lg 
+            <Link to={'/games'} ><button type='button'
+              className="px-2 py-1 border border-slate-800 rounded-lg 
                             font-bold uppercase text-xs 
                             bg-slate-400 rotate-3 
-                            hover:rotate-0 transition-all">Voir plus</div>
+                            hover:rotate-0 transition-all">Voir plus
+            </button></Link>
           </div>
 
 
