@@ -53,13 +53,13 @@ function App() {
 
   return (
     <>
-      <div className='bg-slate-800 '>
+      <div className='bg-slate-800'>
 
         <Header />
 
 
         <div className='flex-1 flex-col items-center justify-between 
-                        p-2 container mx-auto bg-slate-800 h-screen'>
+                        p-2 container mx-auto bg-slate-800 main-container-custom'>
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/highscore' element={<HighScore />} />

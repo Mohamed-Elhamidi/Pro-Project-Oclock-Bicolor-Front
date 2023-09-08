@@ -14,7 +14,15 @@ export default function Signup() {
     e.preventDefault();
 
     const form = { name, email, password, confirmPassword }
-
+    
+    if (password.length <= 4) {
+      setErrorMessage("Password must be longer than 4 characters");
+      return ;
+    }
+    if (!/[A-Z]/.test(password)) {
+      setErrorMessage("Password must contain at least one uppercase character");
+        return ;
+    }
     
     if (password !== confirmPassword) {
       setErrorMessage("Passwords don't match");
@@ -83,7 +91,11 @@ export default function Signup() {
                   )}
           </div>
           <div className="flex items-center justify-between">
-            <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit" onClick={signUpSubmit} >
+            <button className="bg-blue-500 hover:bg-blue-700 
+                              text-white font-bold py-2 px-4 rounded 
+                              focus:outline-none focus:shadow-outline" 
+                    type="submit" 
+                    onClick={signUpSubmit} >
               Sign up
             </button>
             <div className="flex items-center font-bold text-sm text-blue-500 hover:text-blue-800 gap-3">

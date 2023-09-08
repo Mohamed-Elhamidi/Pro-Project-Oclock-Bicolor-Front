@@ -64,13 +64,19 @@ export default function Game3() {
   }
 
   function start() {
+
     setRound(0);// cette fonction est simplement donner la variable `round = 0`
     setScore(0);// cette fonction est simplement donner la variable `score = 0`
     startRound();//démarrer chaque tour du jeu en générant une nouvelle couleur hexadécimale à deviner
+
   }
 
   function startRound() {
-    setRound(round + 1);
+    if (round < 10) {
+      setRound(round + 1);
+    } else {
+      setRound(0)
+    }
     getGamedata()
   }
 
@@ -113,19 +119,33 @@ export default function Game3() {
           </div>
 
           <div className="leaf leaf1">
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>O'clock</div>
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Bicolor</div>
-            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>AHAHAHA</div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>Damien--Thomas</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Mug-O'clock</div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega-React</div>
           </div>
 
           <div className="leaf leaf2">
             <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
             <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
-            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>LOSER</div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega</div>
 
           </div>
 
-          <button type='button' className='text-white m-1' style={{ zIndex: 999 }} onClick={start}> Start </button>
+          {round === 0 &&
+        <div className="b mx-auto h-16 w-64 flex justify-center items-center"
+            style={{ zIndex: 999 }}>
+          <div className="i h-10 w-56 bg-gradient-to-br 
+                from-yellow-300 to-red-600 items-center rounded-full 
+                shadow-2xl cursor-pointer absolute overflow-hidden 
+                transform hover:scale-x-110 hover:scale-y-105 
+                transition duration-100 ease-out">
+          </div>
+          <button className="startgame1 text-center 
+                    text-white font-semibold z-10 "
+                  onClick={start}
+                  > START
+          </button>
+        </div>}
 
 
           {round < 10 && <div className='flex flex-col pt-5 gap-4'>
@@ -144,10 +164,11 @@ export default function Game3() {
               </button>
             </div>
             {/* button question */}
-            <div style={{ zIndex: 999 }}> {answers.map(function (data) {
+
+            <div style={{ zIndex: 999 }}> {answers.map(function (data, index) {
               //console.log(data)
               return (
-                <button key={data.hex} type='button'
+                <button key={data.hex + index} type='button'
                   style={{ zIndex: 999, backgroundColor: `${data.hex}` }}
                   onClick={() => submit(data.hex)}
                   className=' border-double rounded-full border-4 
@@ -168,11 +189,11 @@ export default function Game3() {
                           transition duration-500 origin-bottom-left transform rotate-45 
                           translate-x-24 bg-pink-500 rounded-full opacity-30 
                           group-hover:rotate-90 ease"></span>
-            <span className="relative text-white">Valide</span></button>}
+            <span className="relative text-white">Valider</span></button>}
 
           <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
                                               text-white font-bold py-2 px-4 border-b-4 
-                                              border-blue-700 hover:border-blue-500 rounded"> Points : {score}</div>
+                                              border-blue-700 hover:border-blue-500 rounded"> Score : {score}</div>
           <div className='m-2 bg-blue-500 hover:bg-blue-400 
                     text-white font-bold py-2 px-4 border-b-4 
                     border-blue-700 hover:border-blue-500 rounded'>Tour : {round}
