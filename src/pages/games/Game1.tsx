@@ -123,22 +123,22 @@ export default function Game1() {
 
             </div>
           </div>
-          <div className="roundID "  >
-          {round === 0 &&
-        <div className="b mx-auto h-16 w-64 flex justify-center items-center"
-            style={{ zIndex: 999 }}>
-          <div className="i h-10 w-56 bg-gradient-to-br 
+          <div className="roundID " style={{ zIndex: 999 }} >
+            {round === 0 &&
+              <div className="b mx-auto h-16 w-64 flex justify-center items-center">
+
+                <div className="i h-10 w-56 bg-gradient-to-br 
                 from-yellow-300 to-red-600 items-center rounded-full 
                 shadow-2xl cursor-pointer absolute overflow-hidden 
                 transform hover:scale-x-110 hover:scale-y-105 
                 transition duration-100 ease-out">
-          </div>
-          <button className="startgame1 text-center 
+                </div>
+                <button className="startgame1 text-center 
                     text-white font-semibold z-10 "
                   onClick={start}
-                  > START
-          </button>
-        </div>}
+                > START
+                </button>
+              </div>}
 
             <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
                                             text-white font-bold py-2 px-4 border-b-4 
@@ -158,8 +158,8 @@ export default function Game1() {
             {round < 10 && <div className="reponse ">
               {answers.map(function (data) {
                 return (
-                  <button type="button" 
-                          className="m-2 bg-blue-500 hover:bg-blue-400 
+                  <button type="button"
+                    className="m-2 bg-blue-500 hover:bg-blue-400 
                                   text-white font-bold py-2 px-4 border-b-4 
                                   border-blue-700 hover:border-blue-500 rounded"
                     onClick={() => submit(data)}  >
