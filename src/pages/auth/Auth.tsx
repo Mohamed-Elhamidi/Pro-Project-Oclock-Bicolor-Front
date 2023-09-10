@@ -104,30 +104,30 @@ export default function Auth() {
   return (
 
 
-<div className="flex justify-center items-center h-[60vh] ">
+    <div className="flex justify-center items-center h-[60vh] ">
       <div className="w-full max-w-md ">
         <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-32">
           <div className="mb-4">
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email address">
-              Email address
+              Adresse email
             </label>
-            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="inputEmail" type="email" placeholder="Email adress" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="inputEmail" type="email" placeholder="Adresse email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
           </div>
           <div className="mb-6">
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password" >
-              Password
+              Mot de passe
             </label>
             <input className="shadow appearance-none border border-red-500 rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" id="password" type="password" placeholder="**********" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <p className="text-red-500 text-xs italic">Please choose a password.</p>
+            <p className="text-red-500 text-xs italic">Choisir un mot de passe.</p>
           </div>
           <div className="flex items-center justify-between">
             <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit" onClick={onClickSubmit}>
-              Sign In
+              Se connecter
             </button>
             <div className="flex items-center font-bold text-sm text-blue-500 hover:text-blue-800 gap-3">
               <a className="inline-block align-baseline " href="#">
                 {/* Forgot Password? */}
-              </a><Link to={"/signup"}>Sign up</Link>
+              </a><Link to={"/signup"}>Créer un compte</Link>
             </div>
           </div>
         </form>
@@ -203,9 +203,9 @@ export default function Auth() {
     //   </div>
     // </section>
 
-    
-      
-  
+
+
+
   )
 }
 

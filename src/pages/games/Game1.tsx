@@ -95,35 +95,34 @@ export default function Game1() {
   }
 
   return (
-    <div className=''>
+    <div className='h-screen flex flex-col items-center'>
       <div className="game1 text-white ring-8 ring-teal-600 
                       shadow-2xl shadow-teal-700 
-                      w-full rounded-3xl border border-red-500 mt-10">
+                      w-full rounded-3xl border border-red-500 
+                      mt-10 min-[320px]:mt-4">
 
-        <section className='flex flex-col items-center'>
+        <section className='flex flex-col items-center '>
+        <div className="leaf">
+            <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
 
-          <div style={{ zIndex: 0 }}>
-            <div className="leaf">
-              <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
-              <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
-              <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
-
-            </div>
-
-            <div className="leaf leaf1">
-              <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>Mug-O'clock</div>
-              <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>React-Symfony</div>
-              <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Damien--Thomas</div>
-            </div>
-
-            <div className="leaf leaf2">
-              <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
-              <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
-              <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega</div>
-
-            </div>
           </div>
-          <div className="roundID " style={{ zIndex: 999 }} >
+
+          <div className="leaf leaf1">
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>Damien--Thomas</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Mug-O'clock</div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega-React</div>
+          </div>
+
+          <div className="leaf leaf2">
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega</div>
+
+          </div>
+
+          <div className="roundID  " style={{ zIndex: 999 }} >
             {round === 0 &&
               <div className="b mx-auto h-16 w-64 flex justify-center items-center">
 
@@ -139,29 +138,32 @@ export default function Game1() {
                 > START
                 </button>
               </div>}
+            <div>
+              <div className="currentScore m-2 min-[320px]:h-9
+                          bg-blue-500 hover:bg-blue-400 
+                          text-white font-bold py-2 px-4 border-b-4 
+                          border-blue-700 hover:border-blue-500 rounded">Score:{score}
+              </div>
 
-            <div className="currentScore m-2 bg-blue-500 hover:bg-blue-400 
-                                            text-white font-bold py-2 px-4 border-b-4 
-                                            border-blue-700 hover:border-blue-500 rounded">Score:{score}
-            </div>
 
-
-            <div className='m-2 bg-blue-500 hover:bg-blue-400 
+              <div className='m-2 bg-blue-500 hover:bg-blue-400 min-[320px]:h-9
                     text-white font-bold py-2 px-4 border-b-4 
                     border-blue-700 hover:border-blue-500 rounded'>Tour:{round}
+              </div>
             </div>
-
             <div className="question border-double rounded-xl border-4 
-                          border-yellow-500  p-10 my-2 w-2/5 h-44 shadow-lg shadow-yellow-700"
+                          border-yellow-500  p-10 my-2 w-2/5 h-44 min-[320px]:h-20 shadow-lg shadow-yellow-700"
               style={{ backgroundColor: `${hexa}` }} ></div>
 
-            {round < 10 && <div className="reponse ">
+            {round < 10 && <div className="reponse grid  min-[320px]:grid-cols-2">
               {answers.map(function (data) {
                 return (
                   <button type="button"
+                    key={data}
                     className="m-2 bg-blue-500 hover:bg-blue-400 
                                   text-white font-bold py-2 px-4 border-b-4 
-                                  border-blue-700 hover:border-blue-500 rounded"
+                                  border-blue-700 hover:border-blue-500 rounded
+                                  "
                     onClick={() => submit(data)}  >
                     {data}
                   </button>
@@ -186,12 +188,13 @@ export default function Game1() {
       </div>
 
       {/* regle de jeu */}
-      <div className='wrapper mx-24 my-10 
+      <div className='wrapper my-10 
                       ring-8 ring--600 rounded-3xl 
-                      border border-green-300 shadow-2xl shadow-blue-800'>
+                      border border-green-300 shadow-2xl shadow-orange-400'>
         <div className='text-white uppercase font-bold'>Game1-règle </div>
         <div className='text-white uppercase font-bold'>Game1-règle </div>
-        <h2 className='text-xl font-bold'>Détermine quel code hexadécimal correspond à la couleur affiché parmi les 4 propositions !</h2>
+
+        <p className='text-xl text-white my-7 mx-2'>Détermine quel code hexadécimal correspond à la couleur affiché parmi les 4 propositions !</p>
         <div className='text-white uppercase font-bold'>Game1-règle </div>
         <div className='text-white uppercase font-bold'>Game1-règle </div>
       </div>

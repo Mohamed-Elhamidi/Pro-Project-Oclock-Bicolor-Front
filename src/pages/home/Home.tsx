@@ -30,11 +30,11 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Email</div>
-                  <div className="text-white text-xs xl:text-md font-semibold">test@bicolor.io</div>
+                  <div className="text-white text-xs xl:text-md font-semibold">chist@oclock.io</div>
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Score</div>
-                  <div className="text-white font-semibold text-xs xl:text-md">18 645</div>
+                  <div className="text-white font-semibold text-xs xl:text-md">8</div>
                 </div>
               </div>
               <div>
@@ -51,11 +51,11 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Email</div>
-                  <div className="text-white text-xs xl:text-md font-semibold">test@bicolor.io</div>
+                  <div className="text-white text-xs xl:text-md font-semibold">admin@bicolor.io</div>
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Score</div>
-                  <div className="text-white font-semibold text-xs xl:text-md">18 645</div>
+                  <div className="text-white font-semibold text-xs xl:text-md">5</div>
                 </div>
               </div>
               <div>
@@ -72,11 +72,11 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Email</div>
-                  <div className="text-white text-xs xl:text-md font-semibold">test@bicolor.io</div>
+                  <div className="text-white text-xs xl:text-md font-semibold">user@bicolor.io</div>
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Score</div>
-                  <div className="text-white font-semibold text-xs xl:text-md">18 645</div>
+                  <div className="text-white font-semibold text-xs xl:text-md">4</div>
                 </div>
               </div>
               <div>
@@ -93,11 +93,11 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Email</div>
-                  <div className="text-white text-xs xl:text-md font-semibold">test@bicolor.io</div>
+                  <div className="text-white text-xs xl:text-md font-semibold">florsi@oclock.io</div>
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Score</div>
-                  <div className="text-white font-semibold text-xs xl:text-md">18 645</div>
+                  <div className="text-white font-semibold text-xs xl:text-md">3</div>
                 </div>
               </div>
               <div>
@@ -114,11 +114,11 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Email</div>
-                  <div className="text-white text-xs xl:text-md font-semibold">test@bicolor.io</div>
+                  <div className="text-white text-xs xl:text-md font-semibold">mhmed@gmail.com</div>
                 </div>
                 <div className="flex flex-col gap-1 leading-none">
                   <div className="text-xs font-semibold text-white opacity-50">Score</div>
-                  <div className="text-white font-semibold text-xs xl:text-md">18 645</div>
+                  <div className="text-white font-semibold text-xs xl:text-md">2</div>
                 </div>
               </div>
               <div>

@@ -127,75 +127,154 @@ export default function Game2() {
   }
 
   return (
-    <div className="game1 flex flex-col items-center bg-slate-600  border border-slate-500">
-      {round === 0 &&
-        <div className="b mx-auto h-16 w-64 flex justify-center items-center">
-          <div className="i h-10 w-56 bg-gradient-to-br 
+    <div className='h-screen flex flex-col items-center'>
+      <div className="game1 h-screen
+                    text-white ring-8 ring-teal-600 
+                      shadow-2xl shadow-teal-700 
+                      w-full rounded-3xl border border-red-500 
+                      mt-10 min-[320px]:mt-4">
+        <section className='flex flex-col items-center '>
+          <div className="leaf">
+            <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png"
+              height="75px" width="75px"></img>Bicolor</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png"
+              height="75px" width="75px"></img>O'clock</div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png"
+              height="75px" width="75px" ></img></div>
+
+          </div>
+
+          <div className="leaf leaf1">
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png"
+              height="75px" width="75px" ></img>Damien--Thomas</div>
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png"
+              height="75px" width="75px"></img>Mug-O'clock</div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png"
+              height="75px" width="75px"></img>Vega-React</div>
+          </div>
+
+          <div className="leaf leaf2">
+            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png"
+              height="75px" width="75px"></img></div>
+            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png"
+              height="75px" width="75px" ></img></div>
+            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png"
+              height="75px" width="75px"></img>Vega</div>
+
+          </div>
+          <div className="roundID h-screen flex min-[1020px]:flex-col 
+                          max-[1020px]:justify-between gap-16 
+                          min-[310px]:gap-1 max-[515px]:gap-6
+                          min-[1020px]:pt-16 "
+            style={{ zIndex: 999 }} >
+            {round === 0 &&
+              <div className="b mx-auto h-16 w-64 flex justify-center items-center">
+                <div className="i h-10 w-56 bg-gradient-to-br 
                 from-yellow-300 to-red-600 items-center rounded-full 
                 shadow-2xl cursor-pointer absolute overflow-hidden 
                 transform hover:scale-x-110 hover:scale-y-105 
                 transition duration-100 ease-out">
-          </div>
-          <button className="startgame1 text-center 
+                </div>
+                <button className="startgame1 text-center 
                     text-white font-semibold z-10 "
-            onClick={start}> START
-          </button>
-        </div>}
+                  onClick={start}> START
+                </button>
+              </div>}
 
 
 
-      {round < 10 && <DragDropContext onDragEnd={onDragEnd}>
-        <Droppable droppableId="table1" direction="horizontal">
-          {(provided) => (
-            <div className='questions flex  gap-2'
-              ref={provided.innerRef}
-              {...provided.droppableProps}
-            >
-              {questionList.map((question, index) => (
-                <Draggable
-                  key={question + index}
-                  draggableId={question}
-                  index={index}
-                >
-                  {(provided) => (
-                    <div
-                      ref={provided.innerRef}
-                      {...provided.draggableProps}
-                      {...provided.dragHandleProps}
-                    >
-                      <div style={{ backgroundColor: question }}
-                        className="text-white rounded-full border-2 
-                                    border-primary-100 px-6 pb-[6px] pt-2 text-xs ">
-                        {question}
-                      </div>
-                    </div>
-                  )}
-                </Draggable>
-              ))}
-            </div>
-          )}
-        </Droppable>
-      </DragDropContext>}
+            {round < 10 && <DragDropContext onDragEnd={onDragEnd}>
+              <Droppable droppableId="table1" direction={(window.screen.width < 1020) ? "vertical" : "horizontal"}>
+                {(provided) => (
+                  <div className='questions flex gap-2 max-[1020px]:flex-col'
 
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                  >
+                    {questionList.map((question, index) => (
+                      <Draggable
+                        key={question + index}
+                        draggableId={question}
+                        index={index}
+                      >
+                        {(provided) => (
+                          <div
+                            ref={provided.innerRef}
+                            {...provided.draggableProps}
+                            {...provided.dragHandleProps}
+                          >
+                            <div style={{ backgroundColor: question }}
+                              className="rounded-2xl w-20 
+                                        max-[1020px]:w-11 max-[321px]:w-7
+                                        h-16 max-[1020px]:h-11 max-[321px]:h-6
+                                        border-2 
+                                        border-primary-100 px-6 pb-[6px] pt-2">
 
-      {round < 10 && <button type='button' className='text-white' onClick={submit}>Valider</button>}
+                            </div>
+                          </div>
+                        )}
+                      </Draggable>
+                    ))}
+                  </div>
+                )}
+              </Droppable>
+            </DragDropContext>}
 
-      {round === 10 && <button type='button' onClick={submitScoreFinal}
-        className='relative inline-flex items-center justify-center 
+            <div>
+              {round < 10 && <button type='button' onClick={submit}
+                className='relative inline-flex items-center justify-center 
+                        p-4 px-5 py-3 overflow-hidden 
+                        text-indigo-600 transition duration-300 ease-out 
+                        rounded-full shadow-xl group hover:ring-1 
+                        hover:ring-purple-500
+                        max-[1020px]:h-11'>
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
+                                          from-blue-600 via-purple-600 to-pink-700"></span>
+                <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
+                                            transition duration-500 origin-bottom-left transform rotate-45 
+                                            translate-x-24 bg-pink-500 rounded-full opacity-30 
+                                            group-hover:rotate-90 ease"></span>
+                <span className="relative text-white">Valider</span>
+              </button>}
+
+              {round === 10 && <button type='button' onClick={submitScoreFinal}
+                className='relative inline-flex items-center justify-center 
                     p-4 px-5 py-3 overflow-hidden font-medium 
                     text-indigo-600 transition duration-300 ease-out 
                     rounded-full shadow-xl group hover:ring-1 hover:ring-purple-500'>
-        <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-br 
                         from-blue-600 via-purple-600 to-pink-700"></span>
-        <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
+                <span className="absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 
                           transition duration-500 origin-bottom-left transform rotate-45 
                           translate-x-24 bg-pink-500 rounded-full opacity-30 
                           group-hover:rotate-90 ease"></span>
-        <span className="relative text-white">Valider le Score</span></button>}
+                <span className="relative text-white">Valider le Score</span></button>}
 
-      <div className="currentScore text-white"> Score: {score}</div>
-      <div className='text-white'>Tour : {round}</div>
+              <div className="currentScore  w-28 m-2 min-[320px]:h-9
+                          bg-blue-500 hover:bg-blue-400 
+                          text-white font-bold py-2 px-4 border-b-4 
+                          border-blue-700 hover:border-blue-500 rounded"> Score: {score}</div>
+              <div className='currentScore w-28 m-2 min-[320px]:h-9
+                          bg-blue-500 hover:bg-blue-400 
+                          text-white font-bold py-2 px-4 border-b-4 
+                          border-blue-700 hover:border-blue-500 rounded'>Tour : {round}</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div className='wrapper my-10 max-[477px]:mb-2
+                      ring-8 ring--600 rounded-3xl 
+                      border border-green-300 shadow-2xl shadow-orange-400'>
+        <div className='text-white uppercase font-bold'>Game2-règle </div>
+        <div className='text-white uppercase font-bold'>Game2-règle </div>
+
+        <p className='text-xl text-white my-7 mx-2'>Détermine quel code hexadécimal correspond à la couleur affiché parmi les 4 propositions !</p>
+        <div className='text-white uppercase font-bold'>Game2-règle </div>
+        <div className='text-white uppercase font-bold'>Game2-règle </div>
+      </div>
     </div>
+
   )
 }
 

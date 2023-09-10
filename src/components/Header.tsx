@@ -39,14 +39,14 @@ export default function Header() {
   
   return (
 <div className='relative bg-slate-600  border border-slate-500'>
-  <div className="absolute mx-auto flex justify-between left-0 right-0 rounded-lg p-4  
+  <div className="absolute mx-auto flex justify-between left-0 right-0 min-[320px]:-right-4  rounded-2xl p-4  
                 bg-slate-800 bg-opacity-75 backdrop-filter 
                 backdrop-blur-sm filters m-4">
     <div className={`font-bold text-4xl text-white title ${burger_class}`}>
       <Link to={"/"}>Bicolor</Link>
     </div>
     <button className={`lg:hidden ${isMenuClicked ? 'clicked' : 'unclicked'}`} onClick={toggleMenu}>
-            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <svg className="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
             </svg>
     </button>

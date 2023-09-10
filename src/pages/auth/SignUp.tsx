@@ -16,16 +16,12 @@ export default function Signup() {
     const form = { name, email, password, confirmPassword }
     
     if (password.length <= 4) {
-      setErrorMessage("Password must be longer than 4 characters");
+      setErrorMessage("4 caractères minimum");
       return ;
-    }
-    if (!/[A-Z]/.test(password)) {
-      setErrorMessage("Password must contain at least one uppercase character");
-        return ;
     }
     
     if (password !== confirmPassword) {
-      setErrorMessage("Passwords don't match");
+      setErrorMessage("les mots de passe ne sont pas identiques");
        return;
     }
 
@@ -59,34 +55,35 @@ export default function Signup() {
       <div className="w-full max-w-md ">
         <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-32">
           <div className="mb-4">
-          <h1 className="text-2xl mb-3">Please sign up</h1>
+          <h1 className="text-2xl mb-3">Créer un compte</h1>
         {errorMessage && <p>{errorMessage}</p>}
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
-              Name
+              Nom
             </label>
-            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="name" type="name" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required autoFocus />
+            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="name" type="name" placeholder="Nom" value={name} onChange={(e) => setName(e.target.value)} required autoFocus />
           </div>
           <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email address">
-              Email address
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="adresse email">
+              Adresse email
             </label>
-            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="inputEmail" type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="inputEmail" type="email" placeholder="adresse email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
           </div>
           <div className="mb-6">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password" >
-              Password
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="mot de passe" >
+              Mot de Passe
             </label>
             <input className="shadow appearance-none border border-red-500 rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" id="password" type="password" placeholder="**********" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <p className="text-red-500 text-xs italic">(4 caractères minimum)</p>
             
           </div>
           <div className="mb-6">
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="confirmPassword" >
-            Confirm Password
+            Confirmer le mot de passe
             </label>
             <input className="shadow appearance-none border border-red-500 rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" id="confirmPassword" type="password" placeholder="**********" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
             {password !== confirmPassword && (
               <p className="text-red-500 text-xs italic">
-               Passwords don't match
+               les mots de passe ne sont pas identiques
                </p>
                   )}
           </div>
@@ -96,7 +93,7 @@ export default function Signup() {
                               focus:outline-none focus:shadow-outline" 
                     type="submit" 
                     onClick={signUpSubmit} >
-              Sign up
+              Créer un compte
             </button>
             <div className="flex items-center font-bold text-sm text-blue-500 hover:text-blue-800 gap-3">
            
