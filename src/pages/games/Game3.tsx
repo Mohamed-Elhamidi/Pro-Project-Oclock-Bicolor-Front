@@ -107,6 +107,16 @@ export default function Game3() {
 
   return (
     <div className='h-screen flex flex-col items-center'>
+      {/* regle de jeu */}
+      <div className='wrapper mx-24 my-9 
+                      ring-8 ring--600 rounded-3xl 
+                      border border-green-300 shadow-2xl shadow-blue-800'>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <h2 className='text-xl font-bold'>Trouve quelle couleur correspond au nom affiché parmi les 4 propositions !</h2>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
+      </div>
       <div className='game1 text-white ring-8 ring-teal-600 
                       shadow-2xl shadow-teal-700 
                       w-full rounded-3xl border border-red-500 
@@ -131,7 +141,7 @@ export default function Game3() {
             <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega</div>
 
           </div>
-          <div className="roundID " style={{ zIndex: 999 }} >
+          <div className="roundID h-screen" style={{ zIndex: 999 }} >
             {round === 0 &&
               <div className="b mx-auto h-16 w-64 flex justify-center items-center"
                 style={{ zIndex: 999 }}>
@@ -211,16 +221,8 @@ export default function Game3() {
         </section>
       </div>
 
-      {/* regle de jeu */}
-      <div className='wrapper mx-24 my-9 
-                      ring-8 ring--600 rounded-3xl 
-                      border border-green-300 shadow-2xl shadow-blue-800'>
-        <div className='text-white uppercase font-bold'>Game 3-règle </div>
-        <div className='text-white uppercase font-bold'>Game 3-règle </div>
-        <h2 className='text-xl font-bold'>Trouve quelle couleur correspond au nom affiché parmi les 4 propositions !</h2>
-        <div className='text-white uppercase font-bold'>Game3-règle </div>
-        <div className='text-white uppercase font-bold'>Game3-règle </div>
-      </div>
+
+
     </div>
   )
 }
