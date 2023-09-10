@@ -176,8 +176,8 @@ export default function Game3() {
                     style={{ zIndex: 999, backgroundColor: `${data.hex}` }}
                     onClick={() => submit(data.hex)}
                     className=' border-double rounded-full border-4 
-                              border-blue-500  p-8 my-2 h-36
-                              max-[632px]:p-6 max-[632px]:h-28
+                              border-blue-500   
+                              min-[632px]:p-8 min-[632px]:h-36
                               min-[300px]:p-2 min-[300px]:h-16
                               max-[632px]:text-
                                '>
