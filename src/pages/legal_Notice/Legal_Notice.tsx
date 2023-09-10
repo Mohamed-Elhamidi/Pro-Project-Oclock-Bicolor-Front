@@ -2,8 +2,9 @@ import React from 'react'
 
 const Legal_Notice = () => {
   return (
-    <div className='text-white flex flex-col xl:flex-col gap-2 h-full text-lg'>
-      <div className='font-bold gap-2 text-3xl'>Mentions Légales </div>
+    <div className='text-white flex flex-col py-6
+                    xl:flex-col gap-2 h-full text-lg'>
+      <div className='font-bold gap-2 text-3xl pb-3'>Mentions Légales </div>
 
       <div>
         <p>Nom de l'entreprise : Bicolor / O’Clock </p>

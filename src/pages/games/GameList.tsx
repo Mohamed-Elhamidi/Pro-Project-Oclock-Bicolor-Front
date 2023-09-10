@@ -10,8 +10,8 @@ export default function GameList() {
     return <Navigate to="/error" />
   }
   return (
-    <div className="gameList bg-slate-600  border border-slate-500">
-      <div className="w-full xl:w-1/3 flex flex-col gap-4">
+    <div className="gameList bg-slate-600  border border-slate-500 ">
+      <div className="w-full xl:w-1/3 flex flex-col gap-4 mx-auto">
         <div className="flex items-center justify-between">
           <div className="flex gap-1 items-center">
             <div className="font-semibold text-white text-lg">Liste des jeux</div>

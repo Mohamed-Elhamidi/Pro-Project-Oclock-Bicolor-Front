@@ -133,7 +133,7 @@ export default function Game2() {
                       shadow-2xl shadow-teal-700 
                       w-full rounded-3xl border border-red-500 
                       mt-10 min-[320px]:mt-4">
-        <section className='flex flex-col items-center '>
+        <section className='flex flex-col items-center pt-10'>
           <div className="leaf">
             <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png"
               height="75px" width="75px"></img>Bicolor</div>
@@ -163,7 +163,7 @@ export default function Game2() {
 
           </div>
           <div className="roundID h-screen flex min-[1020px]:flex-col 
-                          max-[1020px]:justify-between gap-16 
+                          max-[1020px]:justify-between items-center gap-16 
                           min-[310px]:gap-1 max-[515px]:gap-6
                           min-[1020px]:pt-16 "
             style={{ zIndex: 999 }} >
@@ -220,7 +220,7 @@ export default function Game2() {
               </Droppable>
             </DragDropContext>}
 
-            <div>
+            <div className='flex flex-col items-center'>
               {round < 10 && <button type='button' onClick={submit}
                 className='relative inline-flex items-center justify-center 
                         p-4 px-5 py-3 overflow-hidden 
@@ -263,15 +263,14 @@ export default function Game2() {
         </section>
       </div>
 
-      <div className='wrapper my-10 max-[477px]:mb-2
+      <div className='wrapper mx-24 my-9 
                       ring-8 ring--600 rounded-3xl 
-                      border border-green-300 shadow-2xl shadow-orange-400'>
-        <div className='text-white uppercase font-bold'>Game2-règle </div>
-        <div className='text-white uppercase font-bold'>Game2-règle </div>
-
-        <p className='text-xl text-white my-7 mx-2'>Détermine quel code hexadécimal correspond à la couleur affiché parmi les 4 propositions !</p>
-        <div className='text-white uppercase font-bold'>Game2-règle </div>
-        <div className='text-white uppercase font-bold'>Game2-règle </div>
+                      border border-green-300 shadow-2xl shadow-blue-800'>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <h2 className='text-xl font-bold'>Remet les carrées dans l'ordre du plus clair au plus foncé!</h2>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
       </div>
     </div>
 

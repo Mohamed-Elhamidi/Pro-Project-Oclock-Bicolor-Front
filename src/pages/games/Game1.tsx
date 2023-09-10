@@ -102,7 +102,7 @@ export default function Game1() {
                       mt-10 min-[320px]:mt-4">
 
         <section className='flex flex-col items-center '>
-        <div className="leaf">
+          <div className="leaf">
             <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
             <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
             <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
@@ -122,7 +122,7 @@ export default function Game1() {
 
           </div>
 
-          <div className="roundID  " style={{ zIndex: 999 }} >
+          <div className="roundID flex flex-col items-center " style={{ zIndex: 999 }} >
             {round === 0 &&
               <div className="b mx-auto h-16 w-64 flex justify-center items-center">
 
@@ -152,7 +152,10 @@ export default function Game1() {
               </div>
             </div>
             <div className="question border-double rounded-xl border-4 
-                          border-yellow-500  p-10 my-2 w-2/5 h-44 min-[320px]:h-20 shadow-lg shadow-yellow-700"
+                          border-yellow-500  p-10 my-2 w-2/5 h-44 
+                          min-[320px]:h-20 
+                          min-[600px]:h-40 min-[600px]:w-40 shadow-lg 
+                          shadow-yellow-700"
               style={{ backgroundColor: `${hexa}` }} ></div>
 
             {round < 10 && <div className="reponse grid  min-[320px]:grid-cols-2">
@@ -188,15 +191,14 @@ export default function Game1() {
       </div>
 
       {/* regle de jeu */}
-      <div className='wrapper my-10 
+      <div className='wrapper mx-24 my-9 
                       ring-8 ring--600 rounded-3xl 
-                      border border-green-300 shadow-2xl shadow-orange-400'>
-        <div className='text-white uppercase font-bold'>Game1-règle </div>
-        <div className='text-white uppercase font-bold'>Game1-règle </div>
-
-        <p className='text-xl text-white my-7 mx-2'>Détermine quel code hexadécimal correspond à la couleur affiché parmi les 4 propositions !</p>
-        <div className='text-white uppercase font-bold'>Game1-règle </div>
-        <div className='text-white uppercase font-bold'>Game1-règle </div>
+                      border border-green-300 shadow-2xl shadow-blue-800'>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <h2 className='text-xl font-bold'>Trouve le code hexadécimal qui correspond à la couleur affichée</h2>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
+        <div className='text-white uppercase font-bold'>Game3-règle </div>
       </div>
 
     </div>
