@@ -100,11 +100,11 @@ export default function Game1() {
       <div className='wrapper mx-24 my-9 
                       ring-8 ring--600 rounded-3xl 
                       border border-green-300 shadow-2xl shadow-blue-800'>
-        <div className='text-white uppercase font-bold'>Game 3-règle </div>
-        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 1-règle </div>
+        <div className='text-white uppercase font-bold'>Game 1-règle </div>
         <h2 className='text-xl font-bold'>Trouve le code hexadécimal qui correspond à la couleur affichée</h2>
-        <div className='text-white uppercase font-bold'>Game3-règle </div>
-        <div className='text-white uppercase font-bold'>Game3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 1-règle </div>
+        <div className='text-white uppercase font-bold'>Game 1-règle </div>
       </div>
       <div className="game1 text-white ring-8 ring-teal-600 
                       shadow-2xl shadow-teal-700 

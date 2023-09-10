@@ -131,11 +131,11 @@ export default function Game2() {
       <div className='wrapper mx-24 my-9 
                       ring-8 ring--600 rounded-3xl 
                       border border-green-300 shadow-2xl shadow-blue-800'>
-        <div className='text-white uppercase font-bold'>Game 3-règle </div>
-        <div className='text-white uppercase font-bold'>Game 3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 2-règle </div>
+        <div className='text-white uppercase font-bold'>Game 2-règle </div>
         <h2 className='text-xl font-bold'>Remet les carrées dans l'ordre du plus clair au plus foncé!</h2>
-        <div className='text-white uppercase font-bold'>Game3-règle </div>
-        <div className='text-white uppercase font-bold'>Game3-règle </div>
+        <div className='text-white uppercase font-bold'>Game 2-règle </div>
+        <div className='text-white uppercase font-bold'>Game 2-règle </div>
       </div>
       <div className="game1 h-screen
                     text-white ring-8 ring-teal-600 
