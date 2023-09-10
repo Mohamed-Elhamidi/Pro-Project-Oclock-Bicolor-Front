@@ -44,7 +44,7 @@ function HighScore() {
 
     return (<div className="flex items-center justify-between 
     bg-slate-800 p-2 rounded-lg border 
-    border-slate-700 ">
+    border-slate-700 " key={index}>
       <div className="flex items-center gap-6 xl:gap-16">
         <div className='cursor-pointer select-none'>
           <img src="https://i.pravatar.cc/300?id=16"
@@ -88,19 +88,12 @@ function HighScore() {
       </div>
     </div>)
   }
-  //je veux afficher le name , adress mail, et le score de chaque user
-  //chaque user, je veux aussi afficher le jeu et le score de ce jeu
-  //je veux trié le plus haut score dans le 1er classment (jeux melange)
-  //je veux trié le plus haut score d'1 jeu dans le classement
-  //je veux chercher un user ( avec les scores de tou les jeux qu'il joue)
-  //je veux chercher un jeu (avec le classement de tous les joueur)
 
   //useEffect utilise pour chaque rechargement de la page
   useEffect(() => {
     getScoreData()
 
   }, [])
-
 
   const navigate = useNavigate();
   if (!token) {
@@ -115,7 +108,6 @@ function HighScore() {
           <div className="font-semibold text-white text-lg">Classement des joueurs</div>
         </div>
 
-
       </div>
       <div className="w-full flex flex-col gap-4"
         style={{ maxHeight: "70vh", overflow: "scroll" }}>
@@ -123,8 +115,6 @@ function HighScore() {
 
       </div>
     </div>
-
   )
 }
-
 export default HighScore;

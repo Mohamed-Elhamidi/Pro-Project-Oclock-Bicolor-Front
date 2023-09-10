@@ -39,14 +39,14 @@ export default function Header() {
   
   return (
 <div className='relative bg-slate-600  border border-slate-500'>
-  <div className="absolute mx-auto flex justify-between left-0 right-0 rounded-lg p-4  
+  <div className="absolute mx-auto flex justify-between left-0 right-0 min-[320px]:-right-4  rounded-2xl p-4  
                 bg-slate-800 bg-opacity-75 backdrop-filter 
                 backdrop-blur-sm filters m-4">
     <div className={`font-bold text-4xl text-white title ${burger_class}`}>
       <Link to={"/"}>Bicolor</Link>
     </div>
     <button className={`lg:hidden ${isMenuClicked ? 'clicked' : 'unclicked'}`} onClick={toggleMenu}>
-            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <svg className="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
             </svg>
     </button>
@@ -74,7 +74,7 @@ export default function Header() {
       
       {user && user.roles.includes("ROLE_ADMIN") && 
         <div className="text-white">
-          <a href={`http://0.0.0.0:8000/admin/users`} className="nav-link" >
+          <a href={`${import.meta.env.VITE_API_URL}/api/admin/login`} className="nav-link" >
             <button><svg className='w-8 h-8 fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 14V22H4C4 17.5817 7.58172 14 12 14ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM21 17H22V22H14V17H15V16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16V17ZM19 17V16C19 15.4477 18.5523 15 18 15C17.4477 15 17 15.4477 17 16V17H19Z" fill="rgba(255,255,255,1)"></path></svg></button>
             </a>
         </div>}

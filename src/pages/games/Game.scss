@@ -10,7 +10,7 @@
   height:100%;
   width:100%;
       
-    background:radial-gradient(#7b7272,#988a8a);
+    background:radial-gradient(#3f645b,#c3e49f);
   }
   .leaf{
     position:absolute ;
@@ -112,9 +112,10 @@
 }
 .wrapper {
   height: 30%;
-  width: 40%;
+  width: 80%;
   background: linear-gradient(180deg, #04fafd, 5%, #119dff, 50%, #030423);
-  position: absolute;
+  position:relative
+  
 }
 .wrapper h1 {
   top: 50%;
