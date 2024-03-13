@@ -23,9 +23,6 @@ export default function Auth() {
 
   const dispatch = useDispatch()
 
-  //https://stackoverflow.com/questions/38552003/how-to-decode-jwt-token-in-javascript-without-using-a-library: 
-  //Cette fonction JavaScript, nommée parseJwt, est conçue pour décoder et analyser un token JWT (JSON Web Token) afin de les rendre utilisables dans une application.
-
   const parseJwt = (token: string) => {
     var base64Url = token.split('.')[1];
     var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
@@ -70,32 +67,15 @@ export default function Auth() {
 
       //memoriser user dans cookies
       const userToString = JSON.stringify({ username, roles, exp }) //transformer objet en string
-      Cookies.set('user', userToString, { expires: exp })
+      Cookies.set('user', userToString, { expires: exp });
 
-      console.log(username, roles.includes("ROLE_ADMIN"))
+      console.log(username, roles.includes("ROLE_ADMIN"));
       // localStorage.setItem("token", token);
-
-      // on a besoin de ce token pour savoir qu'on est authentifié dans l'application(BICOLOR FRONT)
-      // on a besoin de ce token pour pouvoir accéder à des routes API (BICOLOR BACK) protégé
-      // => envoyer le token lorsqu'on fait des appels API pour que le serveur sache qui fait le call API
-      // => ai-je un token valid, et potentiellement vérifier les rôles de l'utilisateur(correspondant a ce token) correspondent aux droits des routes
-
-      // je dois ajouter ce token dans le state de mon utilisateur
-      // on pourrait mémoriser l'email ainsi que le token (email, token)
-      // ah merde on n'a pas de store
-      // instlaler redux
-      // creer un store user
-      // creer un setter de mon user (email, token)
     } else { // je n'ai pas de token donc j'affiche une erreur
       // je fais apparaitre une notification ou n'importe quoi pour dire à l'utilisateur que l'identification a fail
       setErrorMessage('CANNOT LOGIN')
     }
   };
-
-
-  //-----------//
-  // rediriger vers la page accueil pour pouvoir commencer à jouer par exemple
-  // redirectHome()
 
   if (token) {
     return <Navigate to="/" />

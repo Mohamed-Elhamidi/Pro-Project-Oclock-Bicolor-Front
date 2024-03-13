@@ -44,7 +44,7 @@ function HighScore() {
 
     return (<div className="flex items-center justify-between 
     bg-slate-800 p-2 rounded-lg border 
-    border-slate-700 " key={index}>
+    border-slate-7n 00 " key={index}>
       <div className="flex items-center gap-6 xl:gap-16">
         <div className='cursor-pointer select-none'>
           <img src="https://i.pravatar.cc/300?id=16"

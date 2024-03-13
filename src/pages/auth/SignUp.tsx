@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import validator from 'validator';
 
 export default function Signup() {
   const [name, setName] = useState<string>("");
@@ -12,19 +13,58 @@ export default function Signup() {
 
   const signUpSubmit = async (e: any) => {
     e.preventDefault();
-
+    
     const form = { name, email, password, confirmPassword }
-    
-    if (password.length <= 4) {
-      setErrorMessage("4 caractères minimum");
-      return ;
-    }
-    
-    if (password !== confirmPassword) {
-      setErrorMessage("les mots de passe ne sont pas identiques");
-       return;
+    if (!name.trim()) {
+      setErrorMessage("Veuillez saisir un nom.");
+      return;
     }
 
+    if (!validator.isEmail(email)) {
+      setErrorMessage("Veuillez entrer une adresse email valide");
+      return;
+    }
+
+if (password.length < 12) {
+  setErrorMessage("Le mot de passe doit comporter au moins 12 caractères.");
+  return;
+}
+
+// Validation de la présence d'une lettre majuscule
+if (!/[A-Z]/.test(password)) {
+  setErrorMessage("Le mot de passe doit contenir au moins une lettre majuscule.");
+  return;
+}
+
+// Validation de la présence d'une lettre minuscule
+if (!/[a-z]/.test(password)) {
+  setErrorMessage("Le mot de passe doit contenir au moins une lettre minuscule.");
+  return;
+}
+
+// Validation de la présence d'un chiffre
+if (!/\d/.test(password)) {
+  setErrorMessage("Le mot de passe doit contenir au moins un chiffre.");
+  return;
+}
+
+// Validation de la présence d'un caractère spécial
+if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+  setErrorMessage("Le mot de passe doit contenir au moins un caractère spécial.");
+  return;
+}
+
+// Vérification de la correspondance des mots de passe
+if (password !== confirmPassword) {
+  setErrorMessage("Les mots de passe ne correspondent pas.");
+  return;
+}
+
+// Si toutes les validations passent, le formulaire est considéré comme valide
+// Vous pouvez poursuivre avec la soumission du formulaire ou toute autre logique nécessaire.
+
+
+// ***********password with many requirements*********//
     // faire un call API afin de récupérer le token
     // do / what for/ wh
     const response = await fetch(
@@ -73,7 +113,7 @@ export default function Signup() {
               Mot de Passe
             </label>
             <input className="shadow appearance-none border border-red-500 rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" id="password" type="password" placeholder="**********" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <p className="text-red-500 text-xs italic">(4 caractères minimum)</p>
+            <p className="text-red-500 text-xs italic">(12 caractères minimum)</p>
             
           </div>
           <div className="mb-6">
