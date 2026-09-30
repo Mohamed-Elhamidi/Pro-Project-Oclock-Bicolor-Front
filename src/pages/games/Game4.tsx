@@ -112,35 +112,67 @@ function Game4() {
   }
 
   return (
-    <div className="flex flex-col items-center p-8">
-      {roundNumber === 0 && (
-        <button onClick={start} className="bg-blue-500 text-white px-4 py-2 rounded">
-          Commencer
-        </button>
-      )}
-
-      {roundNumber > 0 && roundNumber <= 10 && (
-        <div className="flex flex-col items-center gap-4">
-          <p>Round {roundNumber} / 10</p>
-          <p>Temps : {elapsedSeconds.toFixed(1)}s</p>
-          <div className="w-32 h-32" style={{ backgroundColor: color }}></div>
-          <div className="grid grid-cols-2 gap-2">
-            {options.map((opt) => (
+    <div className='h-screen flex flex-col items-center'>
+      <div className="text-white ring-8 ring-teal-600 shadow-2xl shadow-teal-700 w-full rounded-3xl border border-red-500 mt-10 min-[320px]:mt-4">
+        <section className='flex flex-col items-center'>
+          <h2 className='text-xl font-bold text-white my-4'>Speed Color — trouve la bonne couleur avant le chrono !</h2>
+  
+          {roundNumber === 0 && (
+            <button
+              onClick={start}
+              className="m-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-6 border-b-4 border-blue-700 hover:border-blue-500 rounded"
+            >
+              Commencer
+            </button>
+          )}
+  
+          {roundNumber > 0 && roundNumber <= 10 && (
+            <div className="flex flex-col items-center">
+              <div className="flex gap-2">
+                <div className="m-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">
+                  Score: {score}
+                </div>
+                <div className="m-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">
+                  Tour: {roundNumber}/10
+                </div>
+                <div className="m-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded">
+                  Temps: {elapsedSeconds.toFixed(1)}s
+                </div>
+              </div>
+  
+              <div
+                className="border-double rounded-xl border-4 border-yellow-500 p-10 my-2 w-2/5 h-44 min-[320px]:h-20 min-[600px]:h-40 min-[600px]:w-40 shadow-lg shadow-yellow-700"
+                style={{ backgroundColor: color }}
+              ></div>
+  
+              <div className="grid min-[320px]:grid-cols-2">
+                {options.map((opt) => (
+                  <button
+                    type="button"
+                    key={opt}
+                    onClick={() => submit(opt)}
+                    className="m-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 border-b-4 border-blue-700 hover:border-blue-500 rounded"
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+  
+          {roundNumber > 10 && (
+            <div className="flex flex-col items-center my-4">
+              <p className="text-white text-2xl font-bold">Score final : {score} points</p>
               <button
-                key={opt}
-                onClick={() => submit(opt)}
-                className="border px-4 py-2 rounded"
+                onClick={start}
+                className="m-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-6 border-b-4 border-blue-700 hover:border-blue-500 rounded"
               >
-                {opt}
+                Rejouer
               </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {roundNumber > 10 && (
-        <p>Score final : {score} points</p>
-      )}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   )
 }
