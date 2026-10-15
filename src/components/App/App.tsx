@@ -10,6 +10,7 @@ import SignUp from '../../pages/auth/SignUp';
 import Game1 from '../../pages/games/Game1';
 import Game2 from '../../pages/games/Game2';
 import Game3 from '../../pages/games/Game3';
+import Game4 from '../../pages/games/Game4';
 import Error from '../../pages/auth/error';
 import { useDispatch } from 'react-redux';
 import { useEffect, useState } from 'react';
@@ -67,6 +68,7 @@ function App() {
             <Route path='/game1' element={<Game1 />} />
             <Route path='/game2' element={<Game2 />} />
             <Route path='/game3' element={<Game3 />} />
+            <Route path='/game4' element={<Game4 />} />
             <Route path='/auth' element={<Auth />} />
             <Route path='/signup' element={<SignUp />} />
             <Route path='/profile' element={<Profile />} />

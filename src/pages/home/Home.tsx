@@ -187,7 +187,7 @@ export default function Home() {
                 <img className='h-64 w-full object-cover rounded-xl  hover:scale-150 transition-all' src="./assets/Bicolor-Background/24.jpg" alt="" />
                 <div className="absolute text-center py-2 border-t bottom-0 left-0 right-0 w-full backdrop-filter backdrop-blur-xl rounded-xl">
                   <div className="text-white font-semibold text-sm uppercase">
-                    next game coming soon
+                    speed color
                   </div>
                 </div>
               </div>
