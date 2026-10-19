@@ -78,7 +78,7 @@ export default function Game1() {
     if (round < 10) {
       startRound()
     } else {
-      setRound(0)
+      setRound(11)
       setHexa("")
       setAnswers([])
     }
@@ -158,7 +158,7 @@ export default function Game1() {
 
               <div className='m-2 bg-blue-500 hover:bg-blue-400 min-[320px]:h-9
                     text-white font-bold py-2 px-4 border-b-4 
-                    border-blue-700 hover:border-blue-500 rounded'>Tour:{round}
+                    border-blue-700 hover:border-blue-500 rounded'>Tour:{Math.min(round, 10)}
               </div>
             </div>
             <div className="question border-double rounded-xl border-4 
@@ -168,7 +168,7 @@ export default function Game1() {
                           shadow-yellow-700"
               style={{ backgroundColor: `${hexa}` }} ></div>
 
-            {round < 10 && <div className="reponse grid  min-[320px]:grid-cols-2">
+            {round <= 10 && <div className="reponse grid  min-[320px]:grid-cols-2">
               {answers.map(function (data) {
                 return (
                   <button type="button"
@@ -183,7 +183,7 @@ export default function Game1() {
                 )
               })}
             </div>}
-            {round === 10 && <button type='button' onClick={submitScoreFinal}
+            {round > 10 && <button type='button' onClick={submitScoreFinal}
               className='relative inline-flex items-center justify-center 
                     p-4 px-5 py-3 overflow-hidden font-medium 
                     text-indigo-600 transition duration-300 ease-out 
