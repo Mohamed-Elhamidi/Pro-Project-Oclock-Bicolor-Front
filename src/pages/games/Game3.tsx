@@ -87,7 +87,7 @@ export default function Game3() {
     if (round < 10) {
       startRound()
     } else {
-      setRound(0)
+      setRound(11)
       setQuestion("")
       setAnswers([])
     }
@@ -159,7 +159,7 @@ export default function Game3() {
               </div>}
 
 
-            {round < 10 && <div className='flex flex-col pt-5 gap-4 max-[632px]:gap-0'>
+            {round <= 10 && <div className='flex flex-col pt-5 gap-4 max-[632px]:gap-0'>
               {/* button question */}
               <div className="mb-4">
                 <button type="button" className='flex items-center justify-center 
@@ -196,7 +196,7 @@ export default function Game3() {
               })}
               </div>
             </div>}
-            {round === 10 && <button type='button' onClick={submitScoreFinal}
+            {round > 10 && <button type='button' onClick={submitScoreFinal}
               className='relative inline-flex items-center justify-center 
                     p-4 px-5 py-3 overflow-hidden font-medium 
                     text-indigo-600 transition duration-300 ease-out 
@@ -215,7 +215,7 @@ export default function Game3() {
                           border-blue-700 hover:border-blue-500 rounded"> Score : {score}</div>
             <div className='m-2 bg-blue-500 hover:bg-blue-400 min-[320px]:h-9
                     text-white font-bold py-2 px-4 border-b-4 
-                    border-blue-700 hover:border-blue-500 rounded'>Tour : {round}
+                    border-blue-700 hover:border-blue-500 rounded'>Tour : {Math.min(round, 10)}
             </div>
           </div>
         </section>
