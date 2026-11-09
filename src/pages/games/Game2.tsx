@@ -73,7 +73,7 @@ export default function Game2() {
     if (round < 10) {
       setRound(round + 1);
     } else {
-      setRound(0)
+      setRound(11)
     }
     getGamedata()
   }
@@ -192,7 +192,7 @@ export default function Game2() {
 
 
 
-            {round < 10 && <DragDropContext onDragEnd={onDragEnd}>
+            {round > 0 && round <= 10 && <DragDropContext onDragEnd={onDragEnd}>
               <Droppable droppableId="table1" direction={(window.screen.width < 1020) ? "vertical" : "horizontal"}>
                 {(provided) => (
                   <div className='questions flex gap-2 max-[1020px]:flex-col'
@@ -230,7 +230,7 @@ export default function Game2() {
             </DragDropContext>}
 
             <div className='flex flex-col items-center'>
-              {round < 10 && <button type='button' onClick={submit}
+              {round > 0 && round <= 10 && <button type='button' onClick={submit}
                 className='relative inline-flex items-center justify-center 
                         p-4 px-5 py-3 overflow-hidden 
                         text-indigo-600 transition duration-300 ease-out 
@@ -246,7 +246,7 @@ export default function Game2() {
                 <span className="relative text-white">Valider</span>
               </button>}
 
-              {round === 10 && <button type='button' onClick={submitScoreFinal}
+              {round > 10 && <button type='button' onClick={submitScoreFinal}
                 className='relative inline-flex items-center justify-center 
                     p-4 px-5 py-3 overflow-hidden font-medium 
                     text-indigo-600 transition duration-300 ease-out 
@@ -266,7 +266,7 @@ export default function Game2() {
               <div className='currentScore w-28 m-2 min-[320px]:h-9
                           bg-blue-500 hover:bg-blue-400 
                           text-white font-bold py-2 px-4 border-b-4 
-                          border-blue-700 hover:border-blue-500 rounded'>Tour : {round}</div>
+                          border-blue-700 hover:border-blue-500 rounded'>Tour : {Math.min(round, 10)}</div>
             </div>
           </div>
         </section>
