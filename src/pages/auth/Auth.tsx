@@ -1,11 +1,11 @@
 import "./Auth.scss";
-import { Link, Navigate, redirect, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setToken, setUser } from "../../store/global";
 import { RootStateI } from "../../store/CreateStore";
 import Cookies from "js-cookie";
-import { stringify } from "querystring";
+
 
 
 export default function Auth() {
