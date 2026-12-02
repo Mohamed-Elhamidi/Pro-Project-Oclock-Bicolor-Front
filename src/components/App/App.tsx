@@ -13,21 +13,16 @@ import Game3 from '../../pages/games/Game3';
 import Game4 from '../../pages/games/Game4';
 import Error from '../../pages/auth/error';
 import { useDispatch } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { setToken, setUser } from '../../store/global';
 import Cookies from 'js-cookie';
 import GameList from '../../pages/games/GameList';
-import { useSelector } from 'react-redux';
-import { RootStateI } from '../../store/CreateStore';
 import Legal_Notice from '../../pages/legal_Notice/Legal_Notice';
 
 
 function App() {
   const dispatch = useDispatch()
-  const [errorMessage, setErrorMessage] = useState<string>("");
-  const token = useSelector((state: RootStateI) => state.global.token)
-  const user = useSelector((state: RootStateI) => state.global.user)
-
+  
   //console.log(token)
   useEffect(() => {
     const token = Cookies.get('token')

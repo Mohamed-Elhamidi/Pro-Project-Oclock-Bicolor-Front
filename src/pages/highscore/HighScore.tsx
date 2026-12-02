@@ -16,7 +16,6 @@ function HighScore() {
   //sécurisé la route de highscore avec token
   const token = useSelector((state: RootStateI) => state.global.token)
   const [highscoreData, setHighscoreData] = useState<HighScoreType[]>([])
-  const [gameById, setGameById] = useState<number>(0)
   //on fait un call API afin de Récuperer tous les scores
   async function getScoreData() {
     if (!token) {

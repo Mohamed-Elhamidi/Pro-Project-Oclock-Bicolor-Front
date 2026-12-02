@@ -6,7 +6,6 @@ import { RootStateI } from '../store/CreateStore';
 import { setToken, setUser } from '../store/global';
 
 export default function Header() {
-  const token = useSelector((state: RootStateI) => state.global.token);
   const dispatch = useDispatch();
   const user = useSelector((state: RootStateI) => state.global.user);
 
