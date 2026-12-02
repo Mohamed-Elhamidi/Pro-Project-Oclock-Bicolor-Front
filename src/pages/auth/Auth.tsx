@@ -9,11 +9,9 @@ import Cookies from "js-cookie";
 
 
 export default function Auth() {
-  const [roles, setRoles] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-
 
   //memorisé le token on a recuperé
   const token = useSelector((state: RootStateI) => state.global.token)
@@ -95,7 +93,7 @@ export default function Auth() {
               Mot de passe
             </label>
             <input className="shadow appearance-none border border-red-500 rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" id="password" type="password" placeholder="**********" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <p className="text-red-500 text-xs italic">Choisir un mot de passe.</p>
+            <p className="text-red-500 text-xs italic">{errorMessage}</p>
           </div>
           <div className="flex items-center justify-between">
             <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit" onClick={onClickSubmit}>
