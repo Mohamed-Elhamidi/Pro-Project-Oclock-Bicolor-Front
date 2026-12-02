@@ -1,5 +1,5 @@
 import "./Auth.scss";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setToken, setUser } from "../../store/global";
@@ -17,9 +17,6 @@ export default function Auth() {
 
   //memorisé le token on a recuperé
   const token = useSelector((state: RootStateI) => state.global.token)
-
-  //navigate vers les page sécurisé en utilisant les token
-  const navigate = useNavigate();
 
   const dispatch = useDispatch()
 

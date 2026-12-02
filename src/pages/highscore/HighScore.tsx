@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-
 import { useSelector } from 'react-redux';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { RootStateI } from '../../store/CreateStore';
 
 //definition une type d'une variable ( ici est data)-- on a vu le tableau de data est tjrs formé
@@ -95,7 +94,6 @@ function HighScore() {
 
   }, [])
 
-  const navigate = useNavigate();
   if (!token) {
     return <Navigate to="/error" />
   }
