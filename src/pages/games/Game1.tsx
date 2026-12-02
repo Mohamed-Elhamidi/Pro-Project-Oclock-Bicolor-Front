@@ -58,8 +58,7 @@ export default function Game1() {
       throw new Error(`HTTP error! Status: ${responseScore.status}`); // -?
     }
 
-    const dataScore = await responseScore.json()
-  }
+      }
   function start() {
     setRound(0);// cette fonction est simplement donner la variable `round = 0`
     setScore(0);// cette fonction est simplement donner la variable `score = 0`

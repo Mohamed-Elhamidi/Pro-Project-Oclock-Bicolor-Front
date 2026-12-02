@@ -58,8 +58,7 @@ export default function Game2() {
       throw new Error(`HTTP error! Status: ${responseScore.status}`); // -?
     }
 
-    const dataScore = await responseScore.json()
-  }
+      }
 
   function start() {
     const emptyArray = new Array(10).fill('')
