@@ -10,7 +10,7 @@ export default function Game2() {
 
   const [colorList, setColorList] = useState<string[]>([])
   const [questionList, setQuestionList] = useState<string[]>([])
-  const [answerList, setAnswerList] = useState<string[]>([])
+ 
 
   const token = useSelector((state: RootStateI) => state.global.token)
 
@@ -61,8 +61,8 @@ export default function Game2() {
       }
 
   function start() {
-    const emptyArray = new Array(10).fill('')
-    setAnswerList(emptyArray)
+
+    
     setRound(0);// cette fonction est simplement donner la variable `round = 0`
     setScore(0);// cette fonction est simplement donner la variable `score = 0`
     startRound();//démarrer chaque tour du jeu en générant une nouvelle couleur hexadécimale à deviner
@@ -109,7 +109,7 @@ export default function Game2() {
     setScore(0)
   }
 
-  //je vais utilisé les table de questtionList(random) et table de answerList(etat initial)
+  
 
   const onDragEnd = (result: any) => {
     if (!result.destination) return;
