@@ -120,25 +120,7 @@ export default function Game3() {
                       w-full rounded-3xl border border-red-500 
                       mt-10 min-[320px]:mt-4'>
         <section className='flex flex-col items-center'>
-          <div className="leaf">
-            <div>  <img src="http://www.pngmart.com/files/1/Fall-Autumn-Leaves-Transparent-PNG.png" height="75px" width="75px"></img>Bicolor</div>
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>O'clock</div>
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
-
-          </div>
-
-          <div className="leaf leaf1">
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img>Damien--Thomas</div>
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img>Mug-O'clock</div>
-            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega-React</div>
-          </div>
-
-          <div className="leaf leaf2">
-            <div><img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Pictures-Collage-PNG.png" height="75px" width="75px"></img></div>
-            <div>  <img src="http://www.pngmart.com/files/1/Autumn-Fall-Leaves-Clip-Art-PNG.png" height="75px" width="75px" ></img></div>
-            <div><img src="http://www.pngmart.com/files/1/Green-Leaves-PNG-File.png" height="75px" width="75px"></img>Vega</div>
-
-          </div>
+      
           <div className="roundID h-screen" style={{ zIndex: 999 }} >
             {round === 0 &&
               <div className="b mx-auto h-16 w-64 flex justify-center items-center"
