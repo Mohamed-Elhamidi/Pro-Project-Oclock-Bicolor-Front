@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { RootStateI } from '../../store/CreateStore'
 
 export default function Game3() {
@@ -60,8 +60,7 @@ export default function Game3() {
       throw new Error(`HTTP error! Status: ${responseScore.status}`); // -?
     }
 
-    const dataScore = await responseScore.json()
-  }
+      }
 
   function start() {
 
@@ -100,7 +99,6 @@ export default function Game3() {
     setScore(0)
   }
 
-  const navigate = useNavigate();
   if (!token) {
     return <Navigate to="/error" />
   }
@@ -149,8 +147,8 @@ export default function Game3() {
                 from-yellow-300 to-red-600 items-center rounded-full 
                 shadow-2xl cursor-pointer absolute overflow-hidden 
                 transform hover:scale-x-110 hover:scale-y-105 
-                transition duration-100 ease-out" 
-                onClick={start}>
+                transition duration-100 ease-out"
+                  onClick={start}>
                 </div>
                 <button className="startgame1 text-center 
                     text-white font-semibold z-10 "

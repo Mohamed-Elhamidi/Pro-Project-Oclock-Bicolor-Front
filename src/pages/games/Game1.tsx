@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { RootStateI } from '../../store/CreateStore'
 import './Game.scss';
 
@@ -8,7 +8,6 @@ export default function Game1() {
   const [score, setScore] = useState<number>(0)
   const [round, setRound] = useState<number>(0)
   const [hexa, setHexa] = useState<string>("")
-  const [correctAnswer, setCorrectAnswer] = useState<string>("")
   const [answers, setAnswers] = useState<string[]>([])
 
   const token = useSelector((state: RootStateI) => state.global.token)
@@ -31,11 +30,10 @@ export default function Game1() {
       throw new Error(`HTTP error! Status: ${response.status}`); // -?
     }
 
-
     const data: { options: string[], color: string, answer: string } = await response.json();
     setHexa(data.color)
     setAnswers(data.options)
-    setCorrectAnswer(data.answer)
+
   }
 
   //j'envoie le scoretotal pour le game/1 à la BDD
@@ -58,7 +56,6 @@ export default function Game1() {
       throw new Error(`HTTP error! Status: ${responseScore.status}`); // -?
     }
 
-    const dataScore = await responseScore.json()
   }
   function start() {
     setRound(0);// cette fonction est simplement donner la variable `round = 0`
@@ -141,7 +138,7 @@ export default function Game1() {
                 shadow-2xl cursor-pointer absolute overflow-hidden 
                 transform hover:scale-x-110 hover:scale-y-105 
                 transition duration-100 ease-out"
-                onClick={start}>
+                  onClick={start}>
                 </div>
                 <button className="startgame1 text-center 
                     text-white font-semibold z-10 "
@@ -197,16 +194,9 @@ export default function Game1() {
                           group-hover:rotate-90 ease"></span>
               <span className="relative text-white">Valider</span></button>}
           </div>
-
         </section>
       </div>
-
-
-
     </div>
-
-
-
   )
 }
 

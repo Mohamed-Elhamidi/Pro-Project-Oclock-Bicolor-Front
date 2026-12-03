@@ -1,11 +1,10 @@
 import { useSelector } from "react-redux";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { RootStateI } from "../../store/CreateStore";
 
 export default function GameList() {
   const token = useSelector((state: RootStateI) => state.global.token)
 
-  const navigate = useNavigate();
   if (!token) {
     return <Navigate to="/error" />
   }

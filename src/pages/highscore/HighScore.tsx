@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react'
-
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { RootStateI } from '../../store/CreateStore';
 
 //definition une type d'une variable ( ici est data)-- on a vu le tableau de data est tjrs formé
@@ -17,7 +16,6 @@ function HighScore() {
   //sécurisé la route de highscore avec token
   const token = useSelector((state: RootStateI) => state.global.token)
   const [highscoreData, setHighscoreData] = useState<HighScoreType[]>([])
-  const [gameById, setGameById] = useState<number>(0)
   //on fait un call API afin de Récuperer tous les scores
   async function getScoreData() {
     if (!token) {
@@ -95,7 +93,6 @@ function HighScore() {
 
   }, [])
 
-  const navigate = useNavigate();
   if (!token) {
     return <Navigate to="/error" />
   }

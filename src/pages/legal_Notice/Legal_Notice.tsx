@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Legal_Notice = () => {
   return (
     <div className='text-white flex flex-col py-6
