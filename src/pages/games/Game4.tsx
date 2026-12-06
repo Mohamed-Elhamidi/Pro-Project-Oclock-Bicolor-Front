@@ -113,10 +113,19 @@ function Game4() {
 
   return (
     <div className='h-screen flex flex-col items-center'>
+      {/* règle de jeu */}
+      <div className='wrapper mx-24 my-9 
+                    ring-8 ring--600 rounded-3xl 
+                    border border-green-300 shadow-2xl shadow-blue-800'>
+        <h2 className='static text-3xl font-bold text-center'>Speed Color — trouve la bonne couleur avant le chrono !</h2>
+        <p className='text-xl text-white text-center'>1 point par bonne réponse, +1 si tu réponds en moins de 2 secondes.</p>
+        <div className='text-white uppercase font-bold'>Règles du jeu</div>
+
+      </div>
       <div className="text-white ring-8 ring-teal-600 shadow-2xl shadow-teal-700 w-full rounded-3xl border border-red-500 mt-10 min-[320px]:mt-4">
         <section className='flex flex-col items-center'>
-          <h2 className='text-xl font-bold text-white my-4'>Speed Color — trouve la bonne couleur avant le chrono !</h2>
-  
+
+
           {roundNumber === 0 && (
             <button
               onClick={start}
@@ -125,7 +134,7 @@ function Game4() {
               Commencer
             </button>
           )}
-  
+
           {roundNumber > 0 && roundNumber <= 10 && (
             <div className="flex flex-col items-center">
               <div className="flex gap-2">
@@ -139,12 +148,12 @@ function Game4() {
                   Temps: {elapsedSeconds.toFixed(1)}s
                 </div>
               </div>
-  
+
               <div
                 className="border-double rounded-xl border-4 border-yellow-500 p-10 my-2 w-2/5 h-44 min-[320px]:h-20 min-[600px]:h-40 min-[600px]:w-40 shadow-lg shadow-yellow-700"
                 style={{ backgroundColor: color }}
               ></div>
-  
+
               <div className="grid min-[320px]:grid-cols-2">
                 {options.map((opt) => (
                   <button
@@ -159,7 +168,7 @@ function Game4() {
               </div>
             </div>
           )}
-  
+
           {roundNumber > 10 && (
             <div className="flex flex-col items-center my-4">
               <p className="text-white text-2xl font-bold">Score final : {score} points</p>
